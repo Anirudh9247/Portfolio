@@ -282,7 +282,6 @@ def generate_index_html(data):
     "jobTitle": "{p['title']}",
     "url": "{p['github']}/",
     "email": "{p['email']}",
-    "telephone": "{p['phone']}",
     "address": {{
       "@type": "PostalAddress",
       "addressLocality": "Hyderabad",
@@ -323,17 +322,17 @@ def generate_index_html(data):
 
       <!-- Action Buttons -->
       <div class="header-actions">
-        <button id="theme-toggle" class="btn-icon" aria-label="Switch visual theme">
+        <button id="theme-toggle" type="button" class="btn-icon" aria-label="Toggle color theme" title="Toggle color theme">
           <span id="theme-icon" class="theme-icon" aria-hidden="true">☼</span>
         </button>
 
-        <a href="{p['resumePath']}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+        <a href="{p['resumePath']}" class="btn btn-primary" target="_blank" rel="noopener noreferrer" title="View PDF Resume">
           <span>Resume</span>
           <span aria-hidden="true">↗</span>
         </a>
 
         <!-- Mobile Drawer Hamburger Trigger -->
-        <button id="mobile-menu-btn" class="btn-icon mobile-menu-btn" aria-expanded="false" aria-label="Open navigation menu">
+        <button id="mobile-menu-btn" type="button" class="btn-icon mobile-menu-btn" aria-expanded="false" aria-label="Open navigation menu" title="Open navigation menu">
           <span aria-hidden="true">☰</span>
         </button>
       </div>
@@ -509,44 +508,40 @@ def generate_index_html(data):
 
           <div class="clipboard-interactive-box">
             <span id="email-address-text" class="clipboard-text">{p['email']}</span>
-            <button id="copy-email-btn" class="btn btn-secondary" aria-label="Copy email address to clipboard">
+            <button id="copy-email-btn" type="button" class="btn btn-secondary" aria-label="Copy email address to clipboard" title="Copy email address">
               <span>Copy Email</span>
               <span aria-hidden="true">📋</span>
             </button>
           </div>
 
           <div class="social-links-bar">
-            <a href="mailto:{p['email']}" class="social-pill-link">
+            <a href="mailto:{p['email']}" class="social-pill-link" title="Send email">
               <span>Email Me</span>
               <span aria-hidden="true">✉</span>
             </a>
-            <a href="{p['linkedin']}" target="_blank" rel="noopener noreferrer" class="social-pill-link">
+            <a href="{p['linkedin']}" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="LinkedIn Profile">
               <span>LinkedIn</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a href="{p['github']}" target="_blank" rel="noopener noreferrer" class="social-pill-link">
+            <a href="{p['github']}" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="GitHub Profile">
               <span>GitHub</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a href="{p['leetcode']}" target="_blank" rel="noopener noreferrer" class="social-pill-link">
+            <a href="{p['leetcode']}" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="LeetCode Profile">
               <span>LeetCode</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a href="{p.get('codeforces', 'https://codeforces.com')}" target="_blank" rel="noopener noreferrer" class="social-pill-link">
+            <a href="{p.get('codeforces', 'https://codeforces.com')}" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="Codeforces Profile">
               <span>Codeforces</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a href="{p.get('codechef', 'https://codechef.com')}" target="_blank" rel="noopener noreferrer" class="social-pill-link">
+            <a href="{p.get('codechef', 'https://codechef.com')}" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="CodeChef Profile">
               <span>CodeChef</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a href="{p.get('hackerrank', 'https://hackerrank.com')}" target="_blank" rel="noopener noreferrer" class="social-pill-link">
+            <a href="{p.get('hackerrank', 'https://hackerrank.com')}" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="HackerRank Profile">
               <span>HackerRank</span>
               <span aria-hidden="true">↗</span>
-            </a>
-            <a href="tel:{p['phone']}" class="social-pill-link">
-              <span>{p['phone']}</span>
-              <span aria-hidden="true">📞</span>
             </a>
           </div>
         </div>
@@ -563,8 +558,8 @@ def generate_index_html(data):
   <!-- Site Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
-      <p>© <span id="year-span">2026</span> {p['shortName']}. Built with semantic HTML5, modern CSS &amp; zero tracking scripts.</p>
-      <p>{p['location']} • 100% Accessible</p>
+      <p>© <span id="year-span">2026</span> {p['shortName']}. Built with semantic HTML, modern CSS &amp; privacy-first principles.</p>
+      <p>{p['location']} • Semantic HTML • Keyboard-friendly • Privacy-first</p>
     </div>
   </footer>
 
