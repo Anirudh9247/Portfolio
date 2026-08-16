@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19"/>
+      <stop offset="100%" stop-color="#1c0d16"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Frame Background -->
+  <rect width="800" height="500" fill="url(#bgD)"/>
+  <rect x="1" y="1" width="798" height="498" rx="0" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Top Window Header -->
+  <rect width="800" height="44" fill="#090d16"/>
+  <circle cx="28" cy="22" r="6" fill="#ef4444" opacity="0.8"/>
+  <circle cx="48" cy="22" r="6" fill="#f59e0b" opacity="0.8"/>
+  <circle cx="68" cy="22" r="6" fill="#10b981" opacity="0.8"/>
+  <rect x="110" y="12" width="280" height="20" rx="6" fill="#1e293b"/>
+  <text x="250" y="26" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11" text-anchor="middle">dogeshsignal.app/threat-scanner/v2</text>
+
+  <!-- Gemini API Badge -->
+  <g transform="translate(630, 12)">
+    <rect width="146" height="20" rx="10" fill="#4c0519" stroke="#f43f5e" stroke-width="1"/>
+    <circle cx="12" cy="10" r="3.5" fill="#fb7185"/>
+    <text x="78" y="14" fill="#fecdd3" font-family="monospace" font-size="10" font-weight="600" text-anchor="middle">GEMINI AI INTEGRATED</text>
+  </g>
+
+  <!-- Left: Threat Inspection & Real-Time Risk Score -->
+  <g transform="translate(24, 68)">
+    <rect width="360" height="400" rx="10" fill="#090d16" stroke="#1e293b" stroke-width="1"/>
+    <text x="20" y="32" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">SUSPICIOUS INBOX ANALYSIS</text>
+
+    <!-- Scan Input Mockup -->
+    <g transform="translate(18, 52)">
+      <rect width="324" height="110" rx="8" fill="#020617" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="22" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11">Message Payload Analyzed:</text>
+      <text x="14" y="44" fill="#f43f5e" font-family="monospace" font-size="10">"URGENT: Your account was locked! Send 0.5 ETH to 0x71C... to restore access immediately."</text>
+      <rect x="14" y="74" width="90" height="22" rx="4" fill="#be123c"/>
+      <text x="59" y="89" fill="#ffffff" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle">FLAGGED SCAM</text>
+    </g>
+
+    <!-- Gemini AI Threat Breakdown -->
+    <g transform="translate(18, 180)">
+      <rect width="324" height="190" rx="8" fill="#1c0812" stroke="#881337" stroke-width="1"/>
+      <text x="16" y="24" fill="#fb7185" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">Gemini Risk Engine Analysis:</text>
+
+      <text x="16" y="50" fill="#fecdd3" font-family="-apple-system, sans-serif" font-size="10">• Threat Pattern: Phishing &amp; Urgent Crypto Social Engineering</text>
+      <text x="16" y="72" fill="#fecdd3" font-family="-apple-system, sans-serif" font-size="10">• Malicious Domain: Blacklisted spoofing gateway</text>
+      <text x="16" y="94" fill="#fecdd3" font-family="-apple-system, sans-serif" font-size="10">• Scam Confidence: 99.4% Critical Risk</text>
+      
+      <!-- Security Protocol Banner -->
+      <g transform="translate(14, 120)">
+        <rect width="296" height="50" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        <text x="12" y="20" fill="#34d399" font-family="monospace" font-size="10">Supabase DB Sync: Threat Logged #8492</text>
+        <text x="12" y="38" fill="#38bdf8" font-family="monospace" font-size="10">Secure Payment Protection Active</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Right: Real-time Threat Reporting Dashboard -->
+  <g transform="translate(404, 68)">
+    <rect width="372" height="400" rx="10" fill="#090d16" stroke="#1e293b" stroke-width="1"/>
+    <text x="24" y="32" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">REAL-TIME THREAT RADAR</text>
+
+    <!-- Radar Chart / Risk Meter -->
+    <g transform="translate(24, 60)">
+      <!-- Risk Score Meter -->
+      <rect width="324" height="110" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+      <circle cx="65" cy="55" r="38" fill="#1e1b4b" stroke="#f43f5e" stroke-width="6" stroke-dasharray="190" stroke-dashoffset="35"/>
+      <text x="65" y="60" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">99%</text>
+
+      <text x="120" y="44" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">High Danger Level</text>
+      <text x="120" y="64" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11">FastAPI Backend Intercepted</text>
+      <text x="120" y="84" fill="#34d399" font-family="monospace" font-size="10">Response Time: 210ms</text>
+    </g>
+
+    <!-- Live Scanned Threat Logs -->
+    <g transform="translate(24, 190)">
+      <rect width="324" height="180" rx="10" fill="#020617" stroke="#1e293b" stroke-width="1"/>
+      <text x="16" y="24" fill="#94a3b8" font-family="monospace" font-size="10">LIVE TELEMETRY STREAM:</text>
+      
+      <!-- Log items -->
+      <text x="16" y="52" fill="#34d399" font-family="monospace" font-size="9">[12:44:02] Clean: 200 OK — Auth token verified</text>
+      <text x="16" y="74" fill="#f43f5e" font-family="monospace" font-size="9">[12:44:19] BLOCKED: Gemini flagged prompt injection</text>
+      <text x="16" y="96" fill="#f43f5e" font-family="monospace" font-size="9">[12:44:31] BLOCKED: Known cryptocurrency phishing link</text>
+      <text x="16" y="118" fill="#38bdf8" font-family="monospace" font-size="9">[12:44:50] Supabase audit report generated</text>
+      <text x="16" y="140" fill="#34d399" font-family="monospace" font-size="9">[12:45:01] System healthy: 0 vulnerabilities detected</text>
+    </g>
+  </g>
+</svg>

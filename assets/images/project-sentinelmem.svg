@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgSm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c16"/>
+      <stop offset="100%" stop-color="#141126"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="glowRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Frame Background -->
+  <rect width="800" height="500" fill="url(#bgSm)"/>
+  <rect x="1" y="1" width="798" height="498" rx="0" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Top Window Header -->
+  <rect width="800" height="44" fill="#090d16"/>
+  <circle cx="28" cy="22" r="6" fill="#ef4444" opacity="0.8"/>
+  <circle cx="48" cy="22" r="6" fill="#f59e0b" opacity="0.8"/>
+  <circle cx="68" cy="22" r="6" fill="#10b981" opacity="0.8"/>
+  <rect x="110" y="12" width="280" height="20" rx="6" fill="#1e293b"/>
+  <text x="250" y="26" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11" text-anchor="middle">sentinelmem.ai/agent-defense-matrix</text>
+
+  <!-- Badge -->
+  <g transform="translate(620, 12)">
+    <rect width="156" height="20" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+    <circle cx="12" cy="10" r="3.5" fill="#38bdf8"/>
+    <text x="84" y="14" fill="#c7d2fe" font-family="monospace" font-size="10" font-weight="600" text-anchor="middle">ACTIVE RESEARCH</text>
+  </g>
+
+  <!-- Left: Memory Defense Shield Visual -->
+  <g transform="translate(24, 68)">
+    <rect width="360" height="400" rx="10" fill="#090d16" stroke="#1e293b" stroke-width="1"/>
+    
+    <!-- Central Shield Glow -->
+    <circle cx="180" cy="150" r="110" fill="url(#glowRing)"/>
+    
+    <!-- Shield Emblem -->
+    <path d="M180 70 L240 100 V160 C240 205 180 235 180 235 C180 235 120 205 120 160 V100 Z" fill="#0f172a" stroke="url(#shieldGrad)" stroke-width="3"/>
+    <!-- Shield Lock Core -->
+    <path d="M180 120 V145 M170 145 H190 V175 H170 Z" fill="#38bdf8" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="180" cy="130" r="10" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+
+    <text x="180" y="265" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" text-anchor="middle">AI Agent Memory Shield</text>
+    <text x="180" y="285" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11" text-anchor="middle">Zero State Poisoning • Semantic Guard</text>
+
+    <!-- Status Card -->
+    <g transform="translate(18, 305)">
+      <rect width="324" height="75" rx="8" fill="#1e1b4b" stroke="#4338ca" stroke-width="1"/>
+      <text x="16" y="24" fill="#c7d2fe" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">Autonomous LLM Agent Defense</text>
+      <text x="16" y="44" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="10">Multi-turn memory poisoning detection &amp; real-time quarantine.</text>
+      <text x="16" y="62" fill="#34d399" font-family="monospace" font-size="9">PyTorch • pgvector • FastAPI Target</text>
+    </g>
+  </g>
+
+  <!-- Right: Verification Stream -->
+  <g transform="translate(404, 68)">
+    <rect width="372" height="400" rx="10" fill="#090d16" stroke="#1e293b" stroke-width="1"/>
+    <text x="24" y="32" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">MEMORY VECTOR AUDIT STREAM</text>
+
+    <!-- Slot 1 -->
+    <g transform="translate(20, 55)">
+      <rect width="332" height="60" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+      <circle cx="20" cy="22" r="6" fill="#10b981"/>
+      <text x="34" y="26" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">Context Vector #412: Verified</text>
+      <text x="34" y="44" fill="#34d399" font-family="monospace" font-size="10">Trust Score: 0.998 • Safe Persistence</text>
+    </g>
+
+    <!-- Slot 2 -->
+    <g transform="translate(20, 125)">
+      <rect width="332" height="70" rx="8" fill="#1c0812" stroke="#f43f5e" stroke-width="1.5"/>
+      <circle cx="20" cy="22" r="6" fill="#f43f5e"/>
+      <text x="34" y="26" fill="#fecdd3" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">POISON ATTEMPT QUARANTINED</text>
+      <text x="34" y="44" fill="#f43f5e" font-family="monospace" font-size="10">Prompt injection pattern intercepted</text>
+      <text x="34" y="58" fill="#fb7185" font-family="monospace" font-size="9">Action: Blocked before vector store write</text>
+    </g>
+
+    <!-- Slot 3 -->
+    <g transform="translate(20, 205)">
+      <rect width="332" height="60" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+      <circle cx="20" cy="22" r="6" fill="#10b981"/>
+      <text x="34" y="26" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">Session Trace #414: Verified</text>
+      <text x="34" y="44" fill="#34d399" font-family="monospace" font-size="10">Trust Score: 0.995 • Ingestion Complete</text>
+    </g>
+
+    <!-- Benchmark block -->
+    <g transform="translate(20, 280)">
+      <rect width="332" height="95" rx="8" fill="#020617" stroke="#1e293b" stroke-width="1"/>
+      <text x="16" y="24" fill="#94a3b8" font-family="monospace" font-size="10">BENCHMARK EVALUATION:</text>
+      <text x="16" y="48" fill="#34d399" font-family="monospace" font-size="11">✓ 98.6% Poisoning Detection Accuracy</text>
+      <text x="16" y="70" fill="#38bdf8" font-family="monospace" font-size="11">✓ &lt; 14ms Latency per Vector Write</text>
+    </g>
+  </g>
+</svg>

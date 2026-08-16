@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgP" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="lineGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Frame Background -->
+  <rect width="800" height="500" fill="url(#bgP)"/>
+  <rect x="1" y="1" width="798" height="498" rx="0" fill="none" stroke="#1f2937" stroke-width="2"/>
+
+  <!-- Top Window Bar -->
+  <rect width="800" height="44" fill="#0f172a"/>
+  <circle cx="28" cy="22" r="6" fill="#ef4444" opacity="0.8"/>
+  <circle cx="48" cy="22" r="6" fill="#f59e0b" opacity="0.8"/>
+  <circle cx="68" cy="22" r="6" fill="#10b981" opacity="0.8"/>
+  <rect x="110" y="12" width="260" height="20" rx="6" fill="#1e293b"/>
+  <text x="240" y="26" fill="#64748b" font-family="-apple-system, sans-serif" font-size="11" text-anchor="middle">pulse.internal.telemetry/live-cluster</text>
+
+  <!-- Live Status Badge -->
+  <g transform="translate(680, 12)">
+    <rect width="90" height="20" rx="10" fill="#064e3b" stroke="#059669" stroke-width="1"/>
+    <circle cx="12" cy="10" r="3.5" fill="#34d399"/>
+    <text x="50" y="14" fill="#a7f3d0" font-family="monospace" font-size="10" font-weight="600" text-anchor="middle">STREAMING</text>
+  </g>
+
+  <!-- Sidebar Mockup -->
+  <rect x="24" y="68" width="160" height="400" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+  <rect x="40" y="88" width="80" height="12" rx="4" fill="#38bdf8"/>
+  <rect x="40" y="116" width="110" height="8" rx="3" fill="#334155"/>
+  <rect x="40" y="136" width="95" height="8" rx="3" fill="#334155"/>
+  <rect x="40" y="156" width="120" height="8" rx="3" fill="#334155"/>
+  <rect x="40" y="186" width="128" height="1" fill="#1e293b"/>
+  <rect x="40" y="204" width="70" height="8" rx="3" fill="#475569"/>
+  <rect x="40" y="224" width="105" height="8" rx="3" fill="#334155"/>
+  <rect x="40" y="244" width="85" height="8" rx="3" fill="#334155"/>
+
+  <!-- Main Metric Cards -->
+  <g transform="translate(204, 68)">
+    <!-- Metric 1 -->
+    <rect x="0" y="0" width="176" height="80" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <text x="16" y="26" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11">Throughput</text>
+    <text x="16" y="56" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="22" font-weight="700">54.2k <tspan font-size="12" fill="#38bdf8">req/s</tspan></text>
+
+    <!-- Metric 2 -->
+    <rect x="196" y="0" width="176" height="80" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <text x="212" y="26" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11">p99 Latency</text>
+    <text x="212" y="56" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="22" font-weight="700">1.84 <tspan font-size="12" fill="#34d399">ms</tspan></text>
+
+    <!-- Metric 3 -->
+    <rect x="392" y="0" width="180" height="80" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <text x="408" y="26" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11">Cluster Health</text>
+    <text x="408" y="56" fill="#34d399" font-family="-apple-system, sans-serif" font-size="22" font-weight="700">99.998%</text>
+  </g>
+
+  <!-- Large Graph Canvas Area -->
+  <g transform="translate(204, 168)">
+    <rect width="572" height="300" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    
+    <!-- Subtle Grid Lines -->
+    <line x1="20" y1="60" x2="552" y2="60" stroke="#1e293b" stroke-width="1" stroke-dasharray="4"/>
+    <line x1="20" y1="120" x2="552" y2="120" stroke="#1e293b" stroke-width="1" stroke-dasharray="4"/>
+    <line x1="20" y1="180" x2="552" y2="180" stroke="#1e293b" stroke-width="1" stroke-dasharray="4"/>
+    <line x1="20" y1="240" x2="552" y2="240" stroke="#1e293b" stroke-width="1" stroke-dasharray="4"/>
+
+    <!-- Filled Area under graph -->
+    <path d="M20 220 Q 90 140, 160 170 T 300 90 T 430 130 T 552 60 L 552 270 L 20 270 Z" fill="url(#areaGrad)"/>
+
+    <!-- High-res Line Graph -->
+    <path d="M20 220 Q 90 140, 160 170 T 300 90 T 430 130 T 552 60" fill="none" stroke="url(#lineGrad1)" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- Glowing Active Pulse Point -->
+    <circle cx="430" cy="130" r="7" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="430" cy="130" r="14" fill="#38bdf8" opacity="0.3"/>
+  </g>
+</svg>

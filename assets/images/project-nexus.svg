@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgN" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="tokenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Frame Background -->
+  <rect width="800" height="500" fill="url(#bgN)"/>
+  <rect x="1" y="1" width="798" height="498" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Window Header -->
+  <rect width="800" height="44" fill="#090d16"/>
+  <circle cx="28" cy="22" r="6" fill="#ef4444" opacity="0.8"/>
+  <circle cx="48" cy="22" r="6" fill="#f59e0b" opacity="0.8"/>
+  <circle cx="68" cy="22" r="6" fill="#10b981" opacity="0.8"/>
+  <rect x="110" y="12" width="240" height="20" rx="6" fill="#1e293b"/>
+  <text x="230" y="26" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11" text-anchor="middle">nexus-ds.studio/tokens/components</text>
+
+  <!-- Left Sidebar (Token Inspector) -->
+  <rect x="24" y="68" width="210" height="400" rx="10" fill="#090d16" stroke="#1e293b" stroke-width="1"/>
+  <text x="44" y="98" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">DESIGN TOKENS</text>
+  
+  <!-- Token Swatches -->
+  <g transform="translate(44, 116)">
+    <circle cx="10" cy="10" r="10" fill="#38bdf8"/>
+    <text x="32" y="14" fill="#94a3b8" font-family="monospace" font-size="11">--color-cyan-400</text>
+
+    <circle cx="10" cy="40" r="10" fill="#3b82f6"/>
+    <text x="32" y="44" fill="#94a3b8" font-family="monospace" font-size="11">--color-blue-500</text>
+
+    <circle cx="10" cy="70" r="10" fill="#10b981"/>
+    <text x="32" y="74" fill="#94a3b8" font-family="monospace" font-size="11">--color-emerald-500</text>
+
+    <circle cx="10" cy="100" r="10" fill="#f59e0b"/>
+    <text x="32" y="104" fill="#94a3b8" font-family="monospace" font-size="11">--color-amber-500</text>
+
+    <circle cx="10" cy="130" r="10" fill="#f43f5e"/>
+    <text x="32" y="134" fill="#94a3b8" font-family="monospace" font-size="11">--color-rose-500</text>
+  </g>
+
+  <!-- Code Preview Box in Left Sidebar -->
+  <g transform="translate(36, 300)">
+    <rect width="186" height="150" rx="8" fill="#020617" stroke="#1e293b" stroke-width="1"/>
+    <text x="14" y="24" fill="#38bdf8" font-family="monospace" font-size="10">export const theme = {</text>
+    <text x="24" y="42" fill="#94a3b8" font-family="monospace" font-size="10">radius: "8px",</text>
+    <text x="24" y="60" fill="#94a3b8" font-family="monospace" font-size="10">blur: "16px",</text>
+    <text x="24" y="78" fill="#94a3b8" font-family="monospace" font-size="10">elevation: [</text>
+    <text x="34" y="96" fill="#34d399" font-family="monospace" font-size="10">"0 2px 4px ...",</text>
+    <text x="34" y="114" fill="#34d399" font-family="monospace" font-size="10">"0 12px 28px ..."</text>
+    <text x="24" y="132" fill="#94a3b8" font-family="monospace" font-size="10">]</text>
+  </g>
+
+  <!-- Main Canvas: Component Showcase -->
+  <g transform="translate(254, 68)">
+    <rect width="522" height="400" rx="10" fill="#090d16" stroke="#1e293b" stroke-width="1"/>
+
+    <!-- Component Row 1: Modern Buttons & Controls -->
+    <g transform="translate(28, 28)">
+      <text x="0" y="0" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="12" font-weight="600">INTERACTIVE COMPONENTS</text>
+      
+      <!-- Primary Pill Button -->
+      <rect x="0" y="16" width="130" height="38" rx="8" fill="#3b82f6"/>
+      <text x="65" y="40" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Primary Action</text>
+
+      <!-- Outline Button -->
+      <rect x="146" y="16" width="120" height="38" rx="8" fill="none" stroke="#475569" stroke-width="1.5"/>
+      <text x="206" y="40" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Secondary</text>
+
+      <!-- Toggle Switch -->
+      <rect x="282" y="20" width="56" height="30" rx="15" fill="#38bdf8"/>
+      <circle cx="323" cy="35" r="11" fill="#ffffff"/>
+
+      <!-- Badge Pill -->
+      <rect x="356" y="22" width="100" height="26" rx="13" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+      <text x="406" y="39" fill="#38bdf8" font-family="monospace" font-size="10" font-weight="600" text-anchor="middle">v2.4 STABLE</text>
+    </g>
+
+    <!-- Component Row 2: Form & Input Card -->
+    <g transform="translate(28, 120)">
+      <rect width="466" height="110" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+      <text x="20" y="32" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="11">Search API Endpoints</text>
+      
+      <rect x="20" y="44" width="310" height="42" rx="8" fill="#020617" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="36" y="70" fill="#f8fafc" font-family="monospace" font-size="12">query: /v1/auth/tokens</text>
+
+      <rect x="342" y="44" width="104" height="42" rx="8" fill="#3b82f6"/>
+      <text x="394" y="70" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Execute ↵</text>
+    </g>
+
+    <!-- Component Row 3: Modal Notification Card -->
+    <g transform="translate(28, 250)">
+      <rect width="466" height="120" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <circle cx="44" cy="45" r="18" fill="#065f46"/>
+      <text x="44" y="52" fill="#34d399" font-family="-apple-system, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">✓</text>
+      
+      <text x="76" y="40" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="14" font-weight="600">Sync Complete across 42 Microservices</text>
+      <text x="76" y="60" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="12">Automated token compiler exported variables in CSS, Tailwind, &amp; Swift.</text>
+
+      <!-- Progress bar -->
+      <rect x="76" y="80" width="360" height="8" rx="4" fill="#020617"/>
+      <rect x="76" y="80" width="360" height="8" rx="4" fill="url(#tokenGrad)"/>
+    </g>
+  </g>
+</svg>

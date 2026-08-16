@@ -1,0 +1,193 @@
+{
+  "profile": {
+    "name": "Alimineti Anirudh",
+    "shortName": "Anirudh",
+    "initials": "AA",
+    "title": "AI/ML Engineer & Full-Stack Developer",
+    "subtitle": "Software Development Engineer — Backend & AI Solutions",
+    "positioning": "Passionate about building scalable backend systems, AI-powered applications, and production-ready software solutions.",
+    "status": "AVAILABLE FOR SDE & AI/ML OPPORTUNITIES",
+    "location": "Hyderabad, Telangana, India",
+    "email": "anirudhsriramulu92@gmail.com",
+    "phone": "+91-8121606469",
+    "github": "https://github.com/Anirudh9247",
+    "linkedin": "https://linkedin.com/in/alimineti-anirudh",
+    "leetcode": "https://leetcode.com",
+    "codechef": "https://codechef.com",
+    "codeforces": "https://codeforces.com",
+    "hackerrank": "https://hackerrank.com",
+    "resumePath": "assets/docs/resume.pdf",
+    "avatarPath": "assets/images/profile-portrait.webp",
+    "avatarFallback": "assets/images/profile.jpg"
+  },
+  "stats": [
+    { "label": "Engineering Focus", "value": "AI/ML & Backends" },
+    { "label": "B.Tech CGPA (AI & ML)", "value": "8.78 / 10" },
+    { "label": "SSC School Merit", "value": "GPA: 10.0 / 10" },
+    { "label": "Published Research", "value": "IJSREM '26" }
+  ],
+  "about": {
+    "bioParagraphs": [
+      "I'm an AI/ML-focused software developer pursuing my B.Tech in Computer Science and Engineering (AI & ML) at ACE Engineering College (CGPA: 8.78). I build scalable backend architectures and intelligent systems combining Python, FastAPI, React, machine learning, and modern cloud deployment toolchains.",
+      "My work spans AI-assisted mentor matching (MentorMesh), quantum randomness analysis (QRNG), persistent agent memory governance (SentinelMem), and real-time fraud telemetry radars (DogeshSignal).",
+      "I am currently focused on building practical, high-throughput AI backends that are secure, reliable, and production-ready."
+    ],
+    "chips": [
+      "AI/ML Engineering",
+      "FastAPI Backends",
+      "React & Next.js",
+      "PostgreSQL & pgvector",
+      "Hyderabad, India"
+    ]
+  },
+  "projects": [
+    {
+      "id": "mentormesh",
+      "title": "MentorMesh — AI Mentor Matching Platform",
+      "summary": "Full-stack mentor matching platform combining Claude AI semantic discovery with multi-role authentication and scalable REST APIs.",
+      "keyMetric": "🟢 Live Deployed • Sub-50ms API response • PostgreSQL",
+      "image": "assets/images/project-mentormesh.svg",
+      "tags": ["React.js", "FastAPI", "Claude AI", "PostgreSQL", "Tailwind CSS"],
+      "categories": "live ai backend",
+      "isLive": true,
+      "liveBadgeText": "LIVE IN PRODUCTION",
+      "primaryBtnText": "Visit Live Site",
+      "primaryBtnLink": "https://mentor-mesh.vercel.app/",
+      "secondaryBtnText": "GitHub Code",
+      "secondaryBtnLink": "https://github.com/Anirudh9247/MentorMesh",
+      "auxLinkText": "Backend on Render Dashboard",
+      "auxLinkUrl": "https://dashboard.render.com/web/srv-d8dd5gurnols7397ldfg"
+    },
+    {
+      "id": "qrng",
+      "title": "Quantum Random Number Generator (QRNG)",
+      "summary": "Quantum randomness analysis platform comparing quantum entropy bitstreams vs classical PRNG with statistical NIST dashboards.",
+      "keyMetric": "Published in IJSREM '26 • Qiskit-Aer & Recharts • Docker",
+      "image": "assets/images/project-qrng.svg",
+      "tags": ["Python", "FastAPI", "Next.js", "Qiskit-Aer", "PostgreSQL"],
+      "categories": "research backend",
+      "isLive": false,
+      "primaryBtnText": "Research Paper",
+      "primaryBtnLink": "#education",
+      "secondaryBtnText": "GitHub Code",
+      "secondaryBtnLink": "https://github.com/Anirudh9247/qrng_interactive",
+      "auxLinkText": "Deploys on Render & Vercel",
+      "auxLinkUrl": ""
+    },
+    {
+      "id": "sentinelmem",
+      "title": "SentinelMem — AI Agent Memory Defense",
+      "summary": "Persistent memory governance and defense layer protecting autonomous LLM agents against persistent memory poisoning & instruction drift.",
+      "keyMetric": "🛡️ Active Research Project • PyTorch & pgvector • <14ms latency",
+      "image": "assets/images/project-sentinelmem.svg",
+      "tags": ["AI Agents", "PyTorch", "FastAPI", "pgvector"],
+      "categories": "ai research",
+      "isLive": false,
+      "primaryBtnText": "Research Specs",
+      "primaryBtnLink": "https://github.com/Anirudh9247",
+      "secondaryBtnText": "GitHub Repo",
+      "secondaryBtnLink": "https://github.com/Anirudh9247",
+      "auxLinkText": "Active Research Project",
+      "auxLinkUrl": ""
+    },
+    {
+      "id": "dogeshsignal",
+      "title": "DogeshSignal — AI Scam Detection Platform",
+      "summary": "AI-powered fraud detection platform leveraging Google AI Studio / Gemini API, REST APIs, and Razorpay workflows for message threat analysis.",
+      "keyMetric": "Instant Threat Scoring • Google AI Studio • Supabase",
+      "image": "assets/images/project-dogesh.svg",
+      "tags": ["FastAPI", "React", "Vite", "Supabase", "Gemini API"],
+      "categories": "ai backend",
+      "isLive": false,
+      "primaryBtnText": "View Specs",
+      "primaryBtnLink": "https://github.com/Gayathri2608-hub/DogeshSignal",
+      "secondaryBtnText": "GitHub Code",
+      "secondaryBtnLink": "https://github.com/Gayathri2608-hub/DogeshSignal",
+      "auxLinkText": "Google AI Studio Engine",
+      "auxLinkUrl": ""
+    }
+  ],
+  "experience": [
+    {
+      "role": "Full Stack Developer Intern",
+      "company": "Specz.co",
+      "period": "Jun 2026 — Present",
+      "bullets": [
+        "Developed and maintained full-stack web applications using modern frontend and backend technologies, building scalable REST APIs and responsive user interfaces.",
+        "Collaborated on feature development, API integration, JWT authentication workflows, debugging, and deployment pipelines using Git-based practices.",
+        "Optimized database queries and JSON payload structures, improving overall application load times by 25%."
+      ]
+    }
+  ],
+  "skills": {
+    "Programming Languages": ["Python", "Java", "JavaScript", "HTML", "SQL"],
+    "Frameworks & Libraries": ["FastAPI", "React", "Next.js", "Tailwind CSS", "Scikit-Learn", "Pandas", "NumPy"],
+    "Generative AI & Agents": ["RAG Architecture", "Prompt Engineering", "Gemini API", "Claude API", "Google AI Studio", "PyTorch"],
+    "Backend & APIs": ["REST APIs", "JWT Authentication", "API Integration", "JSON Architecture", "Microservices"],
+    "Databases & ORM": ["PostgreSQL", "SQLAlchemy", "Supabase", "pgvector"],
+    "Developer Tools": ["Git", "GitHub", "Docker", "VS Code", "Render", "Vercel"]
+  },
+  "education": [
+    {
+      "degree": "B.Tech in Computer Science Engineering (AI & ML)",
+      "institution": "ACE Engineering College, Hyderabad",
+      "period": "2023 — 2027",
+      "grade": "CGPA: 8.78 / 10",
+      "coursework": "Data Structures & Algorithms, Operating Systems, DBMS, Computer Networks (TCP/IP, OSI), OOP, Software Engineering, Machine Learning."
+    },
+    {
+      "degree": "Intermediate (MPC)",
+      "institution": "Keshav Smarak Junior College (State Board)",
+      "period": "2021 — 2023",
+      "grade": "Score: 93%",
+      "coursework": "Mathematics, Physics, Chemistry (MPC) with distinction in analytical and mathematical problem solving."
+    },
+    {
+      "degree": "Secondary School Certificate (SSC)",
+      "institution": "Gautami Group of Schools",
+      "period": "2011 — 2021",
+      "grade": "GPA: 10.0 / 10",
+      "coursework": "Foundational STEM and mathematics education with perfect academic honors (10.0 GPA)."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "AI-ML Virtual Internship",
+      "issuer": "Google",
+      "tag": "Artificial Intelligence & ML"
+    },
+    {
+      "title": "Python Essentials",
+      "issuer": "Cisco Networking Academy",
+      "tag": "Python Programming"
+    },
+    {
+      "title": "CCNA Coursework",
+      "issuer": "Cisco",
+      "tag": "Networking & Protocols"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Published Research Paper (IJSREM, 2026)",
+      "desc": "Co-authored and published research on \"Design and Analysis of a Quantum Random Number Platform\"."
+    },
+    {
+      "title": "OpenAI x Outskill AI Builders Hackathon",
+      "desc": "Participated in building agentic AI architectures and intelligent workflow prototypes."
+    },
+    {
+      "title": "Google Cloud Build with AI Agent Builder Camp",
+      "desc": "Attended intensive agent development workshop by GeeksforGeeks & Google Cloud (2025)."
+    }
+  ],
+  "publications": [
+    {
+      "badge": "Published Research Paper",
+      "year": "IJSREM Journal • 2026",
+      "title": "\"Design and Analysis of a Quantum Random Number Platform\"",
+      "journal": "Published in the International Journal of Scientific Research in Engineering and Management (IJSREM).",
+      "description": "Co-authored research analyzing quantum entropy bitstreams generated via IBM Qiskit against classical pseudo-randomness using the NIST SP 800-22 test suite."
+    }
+  ]
+}
