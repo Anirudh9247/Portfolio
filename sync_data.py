@@ -2,11 +2,7 @@
 """
 =============================================================================
 PORTFOLIO DATA SYNC & RESUME UPDATE ENGINE (sync_data.py)
-=============================================================================
-This script synchronizes data/portfolio-data.json with index.html in 1 second.
-- Updates without touching HTML or CSS
-- Automatically archives previous states in data/history/
-- Keeps zero dependencies (pure Python standard library)
+Stimulus Template Edition with Complete Responsive Layout & Dynamic JSON Source
 =============================================================================
 """
 
@@ -49,7 +45,7 @@ def build_projects_html(projects):
 
         tags_html = "\n".join([f'                  <span class="tech-tag">{tag}</span>' for tag in p.get("tags", [])])
         
-        primary_btn_class = "btn-live-prominent" if p.get("isLive") else "btn-primary"
+        primary_btn_class = "btn-live-prominent" if p.get("isLive") else "btn-success"
         aux_link = ""
         if p.get("auxLinkUrl"):
             aux_link = f"""
@@ -113,127 +109,97 @@ def build_skills_html(skills_dict):
         cards.append(card)
     return "\n\n".join(cards)
 
-def build_experience_html(experience_list):
+def build_experience_media_html(experience_list):
     entries = []
     for exp in experience_list:
-        bullets_html = "\n".join([f'              <li>{b}</li>' for b in exp.get("bullets", [])])
-        entry = f"""          <!-- Role: {exp.get('company')} -->
-          <div class="timeline-entry">
-            <div class="timeline-node"></div>
-            <div class="timeline-header">
-              <h3 class="timeline-role-title">{exp.get('role')}</h3>
-              <time class="timeline-period">{exp.get('period')}</time>
-            </div>
-            <p class="timeline-company-name">{exp.get('company')}</p>
-            <ul class="timeline-details">
+        bullets_html = "\n".join([f'                    <li>{b}</li>' for b in exp.get("bullets", [])])
+        entry = f"""              <div class="stimulus-media">
+                <div class="media-icon" aria-hidden="true">💻</div>
+                <div class="media-body">
+                  <h3 class="media-heading">{exp.get('role')} <small>{exp.get('period')}</small></h3>
+                  <p class="color-yellow" style="font-weight: 600; margin-bottom: 0.35rem;">{exp.get('company')}</p>
+                  <ul>
 {bullets_html}
-            </ul>
-          </div>"""
+                  </ul>
+                </div>
+              </div>"""
         entries.append(entry)
     return "\n\n".join(entries)
 
-def build_education_html(education_list, publications_list, certs_list, achievements_list):
-    edu_cards = []
+def build_education_media_html(education_list):
+    entries = []
     for edu in education_list:
-        card = f"""          <!-- {edu.get('degree')} -->
-          <div class="education-card">
-            <div>
-              <div class="education-header">
-                <h3 class="education-degree">{edu.get('degree')}</h3>
-                <span class="grade-badge">{edu.get('grade')}</span>
-              </div>
-              <p class="education-institution">{edu.get('institution')}</p>
-              <p class="education-year">{edu.get('period')}</p>
-            </div>
-            <div class="education-coursework">
-              <p>{edu.get('coursework')}</p>
-            </div>
-          </div>"""
-        edu_cards.append(card)
-    
-    edu_html = "\n\n".join(edu_cards)
+        entry = f"""              <div class="stimulus-media">
+                <div class="media-icon" aria-hidden="true">🎓</div>
+                <div class="media-body">
+                  <h3 class="media-heading">{edu.get('degree')} <small>{edu.get('grade')}</small></h3>
+                  <p class="color-yellow" style="font-weight: 600; margin-bottom: 0.25rem;">{edu.get('institution')} ({edu.get('period')})</p>
+                  <p>{edu.get('coursework')}</p>
+                </div>
+              </div>"""
+        entries.append(entry)
+    return "\n\n".join(entries)
 
-    pub_cards = []
-    for pub in publications_list:
-        pub_card = f"""        <!-- Research Publication Spotlight -->
-        <div class="publication-card" style="margin-top: 2rem;">
-          <div class="pub-badge-row">
-            <span class="pub-badge">{pub.get('badge')}</span>
-            <span class="pub-year">{pub.get('year')}</span>
-          </div>
-          <h3 class="pub-title">{pub.get('title')}</h3>
-          <p class="pub-journal">{pub.get('journal')}</p>
-          <p class="pub-description">{pub.get('description')}</p>
-        </div>"""
-        pub_cards.append(pub_card)
-
-    cert_html = ""
-    if certs_list:
-        c_cards = []
-        for c in certs_list:
-            c_cards.append(f"""          <div class="certification-card">
-            <span class="cert-issuer">{c.get('issuer')}</span>
-            <h4 class="cert-title">{c.get('title')}</h4>
-            <span class="cert-tag">{c.get('tag')}</span>
-          </div>""")
-        cert_html = f"""        <!-- Industry Certifications -->
-        <div style="margin-top: 2rem;">
-          <p class="section-tagline">Industry Credentials</p>
-          <h3 class="section-title" style="font-size: var(--text-lg); margin-bottom: 0.75rem;">Certifications</h3>
-          <div class="certifications-grid">
-{chr(10).join(c_cards)}
-          </div>
-        </div>"""
-
-    ach_html = ""
-    if achievements_list:
-        a_cards = []
-        for a in achievements_list:
-            a_cards.append(f"""          <div class="achievement-card">
-            <div class="achievement-icon" aria-hidden="true">✦</div>
-            <div class="achievement-content">
-              <h4>{a.get('title')}</h4>
-              <p>{a.get('desc')}</p>
-            </div>
-          </div>""")
-        ach_html = f"""        <!-- Honors & Hackathons -->
-        <div style="margin-top: 2rem;">
-          <p class="section-tagline">Recognition &amp; Hackathons</p>
-          <h3 class="section-title" style="font-size: var(--text-lg); margin-bottom: 0.75rem;">Honors &amp; Camps</h3>
-          <div class="achievements-grid">
-{chr(10).join(a_cards)}
-          </div>
-        </div>"""
-
-    return edu_html, "\n\n".join(pub_cards), cert_html, ach_html
+def build_certifications_media_html(certs_list):
+    if not certs_list:
+        return ""
+    entries = []
+    for c in certs_list:
+        entry = f"""              <div class="stimulus-media">
+                <div class="media-icon" aria-hidden="true">📜</div>
+                <div class="media-body">
+                  <h3 class="media-heading">{c.get('title')}</h3>
+                  <p class="color-yellow" style="font-weight: 600; margin-bottom: 0.2rem;">{c.get('issuer')}</p>
+                  <p class="cert-tag">{c.get('tag')}</p>
+                </div>
+              </div>"""
+        entries.append(entry)
+    return "\n\n".join(entries)
 
 def generate_index_html(data):
     p = data["profile"]
     stats = data["stats"]
     about = data["about"]
     
-    stats_html = "\n".join([f"""          <div class="stat-item">
-            <span class="stat-value">{s['value']}</span>
-            <span class="stat-label">{s['label']}</span>
-          </div>""" for s in stats])
+    stats_html = "\n".join([f"""              <div class="stat-item">
+                <span class="stat-value">{s['value']}</span>
+                <span class="stat-label">{s['label']}</span>
+              </div>""" for s in stats])
 
     bio_paragraphs = "\n".join([f"            <p>{p_text}</p>" for p_text in about["bioParagraphs"]])
-    about_chips = "\n".join([f'              <span class="chip">{c}</span>' for c in about["chips"]])
 
     projects_html = build_projects_html(data["projects"])
     skills_html = build_skills_html(data["skills"])
-    experience_html = build_experience_html(data["experience"])
-    education_html, pub_html, cert_html, ach_html = build_education_html(
-        data["education"], 
-        data.get("publications", []),
-        data.get("certifications", []),
-        data.get("achievements", [])
-    )
+    experience_media_html = build_experience_media_html(data["experience"])
+    education_media_html = build_education_media_html(data["education"])
+    certifications_media_html = build_certifications_media_html(data.get("certifications", []))
+
+    # Research publication spotlight
+    pub = data.get("publications", [{}])[0] if data.get("publications") else {}
+    pub_html = f"""        <!-- Research Publication Spotlight -->
+        <div class="publication-card" style="background-color: var(--bg-surface); border: 1px solid var(--border-medium); border-left: 4px solid var(--stimulus-yellow); border-radius: var(--radius-md); padding: 1.5rem; margin-top: 2rem;">
+          <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
+            <span class="tech-tag" style="background-color: var(--stimulus-yellow); color: #121212; font-weight: 700;">{pub.get('badge', 'Published Research')}</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">{pub.get('year', 'IJSREM 2026')}</span>
+          </div>
+          <h3 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.35rem;">{pub.get('title', '')}</h3>
+          <p class="color-yellow" style="font-size: 0.825rem; font-weight: 600; margin-bottom: 0.35rem;">{pub.get('journal', '')}</p>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">{pub.get('description', '')}</p>
+        </div>"""
+
+    # Honors & Hackathons list
+    achievements = data.get("achievements", [])
+    ach_items = "\n".join([f"""            <div class="certification-card">
+              <span class="cert-issuer">HONORS &amp; HACKATHONS</span>
+              <h4 class="cert-title">{a.get('title')}</h4>
+              <span class="cert-tag">{a.get('desc')}</span>
+            </div>""" for a in achievements])
 
     html = f"""<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Security Best Practices & Hardening -->
@@ -260,13 +226,16 @@ def generate_index_html(data):
   <meta name="twitter:description" content="{p['positioning']}" />
   <meta name="twitter:image" content="{p['avatarPath']}" />
 
-  <!-- Favicon -->
+  <!-- Favicon Icons -->
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/images/apple-touch-icon.png" />
 
-  <!-- Preconnect to Google Fonts -->
+  <!-- Preconnect to Google Fonts (Source Sans Pro & Plus Jakarta Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/tokens.css" />
@@ -296,25 +265,26 @@ def generate_index_html(data):
   }}
   </script>
 </head>
-<body>
+<body data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
+
   <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-to-content">Skip to content</a>
 
-  <!-- Site Navigation Header -->
+  <!-- Navigation Section (Stimulus custom-navbar) -->
   <header class="site-header" role="banner">
     <div class="container header-inner">
-      <a href="#" class="brand-logo" aria-label="{p['shortName']} Homepage">
-        <span class="brand-badge">{p['initials']}</span>
-        <span>{p['shortName'].upper()}</span>
+      <a href="#home" class="navbar-brand" aria-label="{p['shortName']} Homepage">
+        <span>{p['shortName']}<strong>.</strong></span>
       </a>
 
       <!-- Desktop Navigation Links -->
       <nav class="nav-desktop" aria-label="Main Navigation">
         <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Home</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#work" class="nav-link">Projects</a></li>
           <li><a href="#skills" class="nav-link">Skills</a></li>
-          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#experience" class="nav-link">Experiences</a></li>
           <li><a href="#education" class="nav-link">Education</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
@@ -326,7 +296,7 @@ def generate_index_html(data):
           <span id="theme-icon" class="theme-icon" aria-hidden="true">☼</span>
         </button>
 
-        <a href="{p['resumePath']}" class="btn btn-primary" target="_blank" rel="noopener noreferrer" title="View PDF Resume">
+        <a href="{p['resumePath']}" class="btn btn-success" target="_blank" rel="noopener noreferrer" title="View PDF Resume">
           <span>Resume</span>
           <span aria-hidden="true">↗</span>
         </a>
@@ -341,85 +311,132 @@ def generate_index_html(data):
 
   <!-- Mobile Navigation Drawer -->
   <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+    <a href="#home" class="mobile-nav-link">Home</a>
     <a href="#about" class="mobile-nav-link">About</a>
     <a href="#work" class="mobile-nav-link">Projects</a>
     <a href="#skills" class="mobile-nav-link">Skills</a>
-    <a href="#experience" class="mobile-nav-link">Experience</a>
+    <a href="#experience" class="mobile-nav-link">Experiences</a>
     <a href="#education" class="mobile-nav-link">Education</a>
     <a href="#contact" class="mobile-nav-link">Contact</a>
-    <a href="{p['resumePath']}" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="margin-top: 1rem;">View Resume ↗</a>
+    <a href="{p['resumePath']}" class="btn btn-success" target="_blank" rel="noopener noreferrer" style="margin-top: 1rem;">View Resume ↗</a>
   </nav>
 
   <!-- Main Content Container -->
   <main id="main-content">
-    <!-- Hero Section (30-Second Recruiter Hook) -->
-    <section class="section hero-section reveal-on-scroll" aria-labelledby="hero-heading">
+    
+    <!-- Home / Hero Section (Stimulus Home Style) -->
+    <section id="home" class="section home-section reveal-on-scroll">
       <div class="container">
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          <span>{p['status']}</span>
-        </div>
-
-        <h1 id="hero-heading" class="hero-title">
-          Hi, I'm {p['shortName']}.<br />
-          {p['title']}.
-        </h1>
-
-        <p class="hero-subtitle">
-          {p['positioning']}
-        </p>
-
-        <div class="hero-cta-group">
-          <a href="#work" class="btn btn-primary">
-            <span>View Projects</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-          <a href="{p['resumePath']}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-            <span>Download Resume</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <!-- Quick Proof Links & Metrics -->
-        <div class="hero-stats-row">
-{stats_html}
-        </div>
-      </div>
-    </section>
-
-    <hr class="section-divider" />
-
-    <!-- About Section -->
-    <section id="about" class="section about-section reveal-on-scroll" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="about-split-layout">
-          <div class="about-photo-card">
+        <div class="home-row">
+          
+          <!-- Left: Home Image Card -->
+          <div class="home-img-card">
             <picture>
               <source srcset="{p['avatarPath']}" type="image/webp" />
-              <img src="{p['avatarFallback']}" alt="{p['name']} - {p['title']}" class="about-photo" loading="lazy" decoding="async" width="340" height="425" />
+              <img src="{p['avatarFallback']}" alt="{p['name']} - {p['title']}" loading="lazy" decoding="async" width="360" height="450" />
             </picture>
           </div>
-          <div class="about-bio-content">
-            <p class="section-tagline">About Me</p>
-            <h2 id="about-heading" class="section-title">Who I am &amp; what I engineer.</h2>
-{bio_paragraphs}
-            <div class="skills-chips" style="margin-top: 1.5rem;">
-{about_chips}
+
+          <!-- Right: Home Thumb -->
+          <div class="home-thumb">
+            <div class="section-title">
+              <h4>Welcome to my portfolio</h4>
+              <h1>Hello, I am <strong>{p['shortName']}</strong> based in Hyderabad.</h1>
+              <p>{p['positioning']}</p>
+            </div>
+
+            <div class="home-cta-group">
+              <a href="#work" class="btn btn-success">
+                <span>View Projects</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="{p['resumePath']}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                <span>Download Resume</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <!-- Quick Proof Links & Metrics -->
+            <div class="hero-stats-row">
+{stats_html}
             </div>
           </div>
+
         </div>
       </div>
     </section>
 
     <hr class="section-divider" />
 
-    <!-- Featured Projects Section -->
-    <section id="work" class="section work-section reveal-on-scroll" aria-labelledby="work-heading">
+    <!-- About Section (Stimulus 3-Column Asymmetric Grid) -->
+    <section id="about" class="section reveal-on-scroll">
       <div class="container">
-        <div class="section-header">
-          <p class="section-tagline">Engineered Systems &amp; Live Applications</p>
-          <h2 id="work-heading" class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">Real-world applications showcasing AI matching, quantum simulations, full-stack architecture, and trustworthy memory governance.</p>
+        <div class="about-grid">
+
+          <!-- Col 1: Bio Narrative -->
+          <div class="about-thumb">
+            <div class="section-title">
+              <h1>Who I Am</h1>
+              <p class="color-yellow">Engineering Scalable AI Systems &amp; Backends</p>
+            </div>
+{bio_paragraphs}
+          </div>
+
+          <!-- Col 2: Architecture Graphic -->
+          <div class="about-img-box">
+            <img src="assets/images/project-sentinelmem.svg" alt="AI Agent Defense and Memory Governance Architecture" loading="lazy" decoding="async" width="400" height="400" />
+          </div>
+
+          <!-- Col 3: Signature Stimulus Yellow Skill Box -->
+          <div class="bg-yellow skill-thumb">
+            <div class="section-title">
+              <h1>My Skills</h1>
+              <p>AI / ML • FastAPI • React • System Design</p>
+            </div>
+
+            <div class="skills-progress-list">
+              <div class="skill-progress-item">
+                <strong>Backend Engineering (FastAPI) <span class="pull-right">95%</span></strong>
+                <div class="progress">
+                  <div class="progress-bar" style="width: 95%;"></div>
+                </div>
+              </div>
+
+              <div class="skill-progress-item">
+                <strong>AI / ML &amp; Agent Governance <span class="pull-right">92%</span></strong>
+                <div class="progress">
+                  <div class="progress-bar" style="width: 92%;"></div>
+                </div>
+              </div>
+
+              <div class="skill-progress-item">
+                <strong>Full-Stack (React &amp; Next.js) <span class="pull-right">88%</span></strong>
+                <div class="progress">
+                  <div class="progress-bar" style="width: 88%;"></div>
+                </div>
+              </div>
+
+              <div class="skill-progress-item">
+                <strong>Databases (PostgreSQL / pgvector) <span class="pull-right">90%</span></strong>
+                <div class="progress">
+                  <div class="progress-bar" style="width: 90%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Projects Section (Stimulus Service Style Card Grid) -->
+    <section id="work" class="section reveal-on-scroll">
+      <div class="container">
+        <div class="section-title">
+          <h1>Featured Projects</h1>
+          <p class="color-yellow">Live Deployments, AI Defense &amp; Quantum Computing</p>
         </div>
 
         <!-- Filter Bar -->
@@ -440,13 +457,12 @@ def generate_index_html(data):
 
     <hr class="section-divider" />
 
-    <!-- Skills Section -->
-    <section id="skills" class="section skills-section reveal-on-scroll" aria-labelledby="skills-heading">
+    <!-- Skills Taxonomy Section -->
+    <section id="skills" class="section reveal-on-scroll">
       <div class="container">
-        <div class="section-header">
-          <p class="section-tagline">Technical Stack</p>
-          <h2 id="skills-heading" class="section-title">Skills &amp; Technologies</h2>
-          <p class="section-subtitle">Categorized technologies I use for production development and interviews.</p>
+        <div class="section-title">
+          <h1>Technical Skills</h1>
+          <p class="color-yellow">Categorized Competencies &amp; Toolchains</p>
         </div>
 
         <div class="skills-grid">
@@ -457,96 +473,173 @@ def generate_index_html(data):
 
     <hr class="section-divider" />
 
-    <!-- Work Experience Section -->
-    <section id="experience" class="section experience-section reveal-on-scroll" aria-labelledby="experience-heading">
+    <!-- Experience Section (Stimulus Media List) -->
+    <section id="experience" class="section reveal-on-scroll">
       <div class="container">
-        <div class="section-header">
-          <p class="section-tagline">Industry Experience</p>
-          <h2 id="experience-heading" class="section-title">Work Experience</h2>
-          <p class="section-subtitle">Real-world production engineering with microservices, JWT security, and API optimization.</p>
-        </div>
+        <div class="stimulus-split-row">
+          
+          <!-- Visual Preview Box -->
+          <div class="about-img-box" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden;">
+            <img src="assets/images/project-mentormesh.svg" alt="Specz.co Full Stack Internship Architecture" loading="lazy" decoding="async" width="600" height="400" />
+          </div>
 
-        <div class="timeline-track">
-{experience_html}
+          <!-- Experience Thumb Media -->
+          <div class="experience-thumb">
+            <div class="section-title">
+              <h1>My Experiences</h1>
+              <p class="color-yellow">Industry Work &amp; Production Engineering</p>
+            </div>
+
+            <div class="media-list">
+{experience_media_html}
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
     <hr class="section-divider" />
 
-    <!-- Education & Research Section -->
-    <section id="education" class="section education-section reveal-on-scroll" aria-labelledby="education-heading">
+    <!-- Education & Credentials Section (Stimulus Split Media) -->
+    <section id="education" class="section reveal-on-scroll">
       <div class="container">
-        <div class="section-header">
-          <p class="section-tagline">Academic Foundation &amp; Credentials</p>
-          <h2 id="education-heading" class="section-title">Education &amp; Credentials</h2>
-          <p class="section-subtitle">Academic degrees, industry certifications, published research, and hackathons.</p>
-        </div>
+        <div class="stimulus-split-row">
+          
+          <!-- Education Media List -->
+          <div class="education-thumb">
+            <div class="section-title">
+              <h1>My Education</h1>
+              <p class="color-yellow">Academic Degrees &amp; Honors</p>
+            </div>
 
-        <div class="education-grid">
-{education_html}
+            <div class="media-list">
+{education_media_html}
+            </div>
+          </div>
+
+          <!-- Industry Certifications Media List -->
+          <div class="education-thumb">
+            <div class="section-title">
+              <h1>Certifications</h1>
+              <p class="color-yellow">Google &amp; Cisco Credentials</p>
+            </div>
+
+            <div class="media-list">
+{certifications_media_html}
+            </div>
+          </div>
+
         </div>
 
 {pub_html}
 
-{cert_html}
+        <!-- Honors & Hackathons -->
+        <div style="margin-top: 2rem;">
+          <div class="section-title" style="margin-bottom: 1rem;">
+            <h1 style="font-size: 1.25rem;">Honors &amp; Hackathons</h1>
+            <p class="color-yellow">Competitive Events &amp; AI Builder Camps</p>
+          </div>
+          <div class="certifications-grid">
+{ach_items}
+          </div>
+        </div>
 
-{ach_html}
       </div>
     </section>
 
     <hr class="section-divider" />
 
-    <!-- Contact Section -->
-    <section id="contact" class="section contact-section reveal-on-scroll" aria-labelledby="contact-heading">
+    <!-- Quotes Section (Stimulus Parallax Quote) -->
+    <section id="quotes" class="quotes-section reveal-on-scroll">
       <div class="container">
-        <div class="contact-card-wrapper">
-          <h2 id="contact-heading" class="contact-headline">Let's build something useful.</h2>
-          <p class="contact-lead">
-            Interested in working together or hiring for SDE &amp; AI/ML engineering roles? Reach out directly—my inbox is always open.
-          </p>
+        <div class="quotes-icon" aria-hidden="true">★ ★ ★ ★ ★</div>
+        <h2 class="quotes-heading">"Passionate about building scalable backend systems, AI-powered applications, and production-ready software solutions."</h2>
+        <p class="quotes-author">{p['name']} — {p['title']}</p>
+      </div>
+    </section>
 
-          <div class="clipboard-interactive-box">
-            <span id="email-address-text" class="clipboard-text">{p['email']}</span>
-            <button id="copy-email-btn" type="button" class="btn btn-secondary" aria-label="Copy email address to clipboard" title="Copy email address">
-              <span>Copy Email</span>
-              <span aria-hidden="true">📋</span>
-            </button>
+    <hr class="section-divider" />
+
+    <!-- Contact Section (Stimulus 3-Column Split) -->
+    <section id="contact" class="section reveal-on-scroll">
+      <div class="container">
+        <div class="contact-grid">
+          
+          <!-- Col 1: Direct Message & 1-Click Clipboard Copy -->
+          <div class="contact-form-box">
+            <div class="section-title">
+              <h1>Say Hello..</h1>
+              <p class="color-yellow">Open for SDE &amp; AI/ML Engineering Opportunities</p>
+            </div>
+
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+              Interested in collaborating or discussing engineering roles? Reach out directly—my inbox is always open.
+            </p>
+
+            <div class="clipboard-interactive-box">
+              <span id="email-address-text" class="clipboard-text">{p['email']}</span>
+              <button id="copy-email-btn" type="button" class="btn btn-success" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;" aria-label="Copy email address to clipboard" title="Copy email address">
+                <span>Copy</span>
+                <span aria-hidden="true">📋</span>
+              </button>
+            </div>
+
+            <a href="mailto:{p['email']}" class="btn btn-success" style="width: 100%; text-align: center;">
+              <span>Send Direct Email ✉</span>
+            </a>
           </div>
 
-          <div class="social-links-bar">
-            <a href="mailto:{p['email']}" class="social-pill-link" title="Send email">
-              <span>Email Me</span>
-              <span aria-hidden="true">✉</span>
-            </a>
-            <a href="{p['linkedin']}" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="LinkedIn Profile">
-              <span>LinkedIn</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="{p['github']}" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="GitHub Profile">
-              <span>GitHub</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="{p['leetcode']}" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="LeetCode Profile">
-              <span>LeetCode</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="{p.get('codeforces', 'https://codeforces.com')}" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="Codeforces Profile">
-              <span>Codeforces</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="{p.get('codechef', 'https://codechef.com')}" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="CodeChef Profile">
-              <span>CodeChef</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="{p.get('hackerrank', 'https://hackerrank.com')}" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="HackerRank Profile">
-              <span>HackerRank</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+          <!-- Col 2: Contact Visual -->
+          <div class="about-img-box" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-surface);">
+            <img src="assets/images/project-dogesh.svg" alt="Contact Threat Scanner" loading="lazy" decoding="async" width="400" height="400" />
           </div>
+
+          <!-- Col 3: Direct Social Channels (bg-dark) -->
+          <div class="bg-dark contact-thumb-box">
+            <div class="section-title" style="margin-bottom: 1rem;">
+              <h1 style="font-size: 1.15rem;">Connect</h1>
+              <p class="color-yellow">Coding &amp; Professional Profiles</p>
+            </div>
+
+            <div class="contact-channel-list">
+              <a href="{p['linkedin']}" target="_blank" rel="noopener noreferrer" class="contact-channel-item" title="LinkedIn Profile">
+                <span class="channel-icon">◈</span>
+                <span>LinkedIn</span>
+                <span style="margin-left: auto;">↗</span>
+              </a>
+              <a href="{p['github']}" target="_blank" rel="noopener noreferrer" class="contact-channel-item" title="GitHub Profile">
+                <span class="channel-icon">◈</span>
+                <span>GitHub</span>
+                <span style="margin-left: auto;">↗</span>
+              </a>
+              <a href="{p['leetcode']}" target="_blank" rel="noopener noreferrer" class="contact-channel-item" title="LeetCode Profile">
+                <span class="channel-icon">◈</span>
+                <span>LeetCode</span>
+                <span style="margin-left: auto;">↗</span>
+              </a>
+              <a href="{p.get('codeforces', 'https://codeforces.com')}" target="_blank" rel="noopener noreferrer" class="contact-channel-item" title="Codeforces Profile">
+                <span class="channel-icon">◈</span>
+                <span>Codeforces</span>
+                <span style="margin-left: auto;">↗</span>
+              </a>
+              <a href="{p.get('codechef', 'https://codechef.com')}" target="_blank" rel="noopener noreferrer" class="contact-channel-item" title="CodeChef Profile">
+                <span class="channel-icon">◈</span>
+                <span>CodeChef</span>
+                <span style="margin-left: auto;">↗</span>
+              </a>
+              <a href="{p.get('hackerrank', 'https://hackerrank.com')}" target="_blank" rel="noopener noreferrer" class="contact-channel-item" title="HackerRank Profile">
+                <span class="channel-icon">◈</span>
+                <span>HackerRank</span>
+                <span style="margin-left: auto;">↗</span>
+              </a>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
+
   </main>
 
   <!-- Visual Toast Feedback -->
@@ -555,11 +648,15 @@ def generate_index_html(data):
     <span id="toast-message">Copied to clipboard!</span>
   </div>
 
-  <!-- Site Footer -->
+  <!-- Site Footer (Stimulus Style) -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
       <p>© <span id="year-span">2026</span> {p['shortName']}. Built with semantic HTML, modern CSS &amp; privacy-first principles.</p>
-      <p>{p['location']} • Semantic HTML • Keyboard-friendly • Privacy-first</p>
+      <div class="footer-social-links">
+        <a href="{p['github']}" target="_blank" rel="noopener noreferrer" class="footer-social-link">GitHub</a>
+        <a href="{p['linkedin']}" target="_blank" rel="noopener noreferrer" class="footer-social-link">LinkedIn</a>
+        <a href="{p['leetcode']}" target="_blank" rel="noopener noreferrer" class="footer-social-link">LeetCode</a>
+      </div>
     </div>
   </footer>
 
@@ -581,7 +678,7 @@ def sync():
     html_content = generate_index_html(data)
     with open(HTML_PATH, "w", encoding="utf-8") as f:
         f.write(html_content)
-    print("[SUCCESS] Synchronized data/portfolio-data.json -> index.html")
+    print("[SUCCESS] Synchronized Stimulus template data -> index.html")
     print(f"[BACKUP] Archived backup created in {HISTORY_DIR}/")
 
 if __name__ == "__main__":

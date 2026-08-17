@@ -2,6 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Security Best Practices & Hardening -->
@@ -28,13 +29,16 @@
   <meta name="twitter:description" content="Passionate about building scalable backend systems, AI-powered applications, and production-ready software solutions." />
   <meta name="twitter:image" content="assets/images/profile-portrait.webp" />
 
-  <!-- Favicon -->
+  <!-- Favicon Icons -->
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/images/apple-touch-icon.png" />
 
-  <!-- Preconnect to Google Fonts -->
+  <!-- Preconnect to Google Fonts (Source Sans Pro & Plus Jakarta Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/tokens.css" />
@@ -64,25 +68,26 @@
   }
   </script>
 </head>
-<body>
+<body data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
+
   <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-to-content">Skip to content</a>
 
-  <!-- Site Navigation Header -->
+  <!-- Navigation Section (Stimulus custom-navbar) -->
   <header class="site-header" role="banner">
     <div class="container header-inner">
-      <a href="#" class="brand-logo" aria-label="Anirudh Homepage">
-        <span class="brand-badge">AA</span>
-        <span>ANIRUDH</span>
+      <a href="#home" class="navbar-brand" aria-label="Anirudh Homepage">
+        <span>Anirudh<strong>.</strong></span>
       </a>
 
       <!-- Desktop Navigation Links -->
       <nav class="nav-desktop" aria-label="Main Navigation">
         <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Home</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#work" class="nav-link">Projects</a></li>
           <li><a href="#skills" class="nav-link">Skills</a></li>
-          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#experience" class="nav-link">Experiences</a></li>
           <li><a href="#education" class="nav-link">Education</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
@@ -94,7 +99,7 @@
           <span id="theme-icon" class="theme-icon" aria-hidden="true">☼</span>
         </button>
 
-        <a href="assets/docs/resume.pdf" class="btn btn-primary" target="_blank" rel="noopener noreferrer" title="View PDF Resume">
+        <a href="assets/docs/resume.pdf" class="btn btn-success" target="_blank" rel="noopener noreferrer" title="View PDF Resume">
           <span>Resume</span>
           <span aria-hidden="true">↗</span>
         </a>
@@ -109,106 +114,149 @@
 
   <!-- Mobile Navigation Drawer -->
   <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+    <a href="#home" class="mobile-nav-link">Home</a>
     <a href="#about" class="mobile-nav-link">About</a>
     <a href="#work" class="mobile-nav-link">Projects</a>
     <a href="#skills" class="mobile-nav-link">Skills</a>
-    <a href="#experience" class="mobile-nav-link">Experience</a>
+    <a href="#experience" class="mobile-nav-link">Experiences</a>
     <a href="#education" class="mobile-nav-link">Education</a>
     <a href="#contact" class="mobile-nav-link">Contact</a>
-    <a href="assets/docs/resume.pdf" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="margin-top: 1rem;">View Resume ↗</a>
+    <a href="assets/docs/resume.pdf" class="btn btn-success" target="_blank" rel="noopener noreferrer" style="margin-top: 1rem;">View Resume ↗</a>
   </nav>
 
   <!-- Main Content Container -->
   <main id="main-content">
-    <!-- Hero Section (30-Second Recruiter Hook) -->
-    <section class="section hero-section reveal-on-scroll" aria-labelledby="hero-heading">
+    
+    <!-- Home / Hero Section (Stimulus Home Style) -->
+    <section id="home" class="section home-section reveal-on-scroll">
       <div class="container">
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          <span>AVAILABLE FOR SDE & AI/ML OPPORTUNITIES</span>
-        </div>
-
-        <h1 id="hero-heading" class="hero-title">
-          Hi, I'm Anirudh.<br />
-          AI/ML Engineer & Full-Stack Developer.
-        </h1>
-
-        <p class="hero-subtitle">
-          Passionate about building scalable backend systems, AI-powered applications, and production-ready software solutions.
-        </p>
-
-        <div class="hero-cta-group">
-          <a href="#work" class="btn btn-primary">
-            <span>View Projects</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-          <a href="assets/docs/resume.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-            <span>Download Resume</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <!-- Quick Proof Links & Metrics -->
-        <div class="hero-stats-row">
-          <div class="stat-item">
-            <span class="stat-value">200+</span>
-            <span class="stat-label">DSA Problems Solved</span>
+        <div class="home-row">
+          
+          <!-- Left: Home Image Card -->
+          <div class="home-img-card">
+            <picture>
+              <source srcset="assets/images/profile-portrait.webp" type="image/webp" />
+              <img src="assets/images/profile.jpg" alt="Alimineti Anirudh - AI/ML Engineer & Full-Stack Developer" loading="lazy" decoding="async" width="360" height="450" />
+            </picture>
           </div>
-          <div class="stat-item">
-            <span class="stat-value">8.78 / 10</span>
-            <span class="stat-label">B.Tech CGPA</span>
+
+          <!-- Right: Home Thumb -->
+          <div class="home-thumb">
+            <div class="section-title">
+              <h4>Welcome to my portfolio</h4>
+              <h1>Hello, I am <strong>Anirudh</strong> based in Hyderabad.</h1>
+              <p>Passionate about building scalable backend systems, AI-powered applications, and production-ready software solutions.</p>
+            </div>
+
+            <div class="home-cta-group">
+              <a href="#work" class="btn btn-success">
+                <span>View Projects</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="assets/docs/resume.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                <span>Download Resume</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <!-- Quick Proof Links & Metrics -->
+            <div class="hero-stats-row">
+              <div class="stat-item">
+                <span class="stat-value">200+</span>
+                <span class="stat-label">DSA Problems Solved</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">8.78 / 10</span>
+                <span class="stat-label">B.Tech CGPA</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">25%</span>
+                <span class="stat-label">Load-Time Improvement</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">2026</span>
+                <span class="stat-label">Research Publication</span>
+              </div>
+            </div>
           </div>
-          <div class="stat-item">
-            <span class="stat-value">25%</span>
-            <span class="stat-label">Load-Time Improvement</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-value">2026</span>
-            <span class="stat-label">Research Publication</span>
-          </div>
+
         </div>
       </div>
     </section>
 
     <hr class="section-divider" />
 
-    <!-- About Section -->
-    <section id="about" class="section about-section reveal-on-scroll" aria-labelledby="about-heading">
+    <!-- About Section (Stimulus 3-Column Asymmetric Grid) -->
+    <section id="about" class="section reveal-on-scroll">
       <div class="container">
-        <div class="about-split-layout">
-          <div class="about-photo-card">
-            <picture>
-              <source srcset="assets/images/profile-portrait.webp" type="image/webp" />
-              <img src="assets/images/profile.jpg" alt="Alimineti Anirudh - AI/ML Engineer & Full-Stack Developer" class="about-photo" loading="lazy" decoding="async" width="340" height="425" />
-            </picture>
-          </div>
-          <div class="about-bio-content">
-            <p class="section-tagline">About Me</p>
-            <h2 id="about-heading" class="section-title">Who I am &amp; what I engineer.</h2>
+        <div class="about-grid">
+
+          <!-- Col 1: Bio Narrative -->
+          <div class="about-thumb">
+            <div class="section-title">
+              <h1>Who I Am</h1>
+              <p class="color-yellow">Engineering Scalable AI Systems &amp; Backends</p>
+            </div>
             <p>I'm an AI/ML-focused software developer pursuing a B.Tech in Computer Science and Engineering (AI & ML) at ACE Engineering College, with a CGPA of 8.78. I build scalable backend architectures and intelligent systems combining Python, FastAPI, React, machine learning, and modern cloud deployment toolchains.</p>
             <p>My work spans AI-assisted mentor matching (MentorMesh), persistent agent memory governance (SentinelMem), quantum randomness analysis (QRNG), and real-time fraud telemetry radars (DogeshSignal).</p>
             <p>I am currently focused on building practical, high-throughput AI backends that are secure, reliable, and production-ready.</p>
-            <div class="skills-chips" style="margin-top: 1.5rem;">
-              <span class="chip">AI/ML Engineering</span>
-              <span class="chip">FastAPI Backends</span>
-              <span class="chip">React & Next.js</span>
-              <span class="chip">PostgreSQL & pgvector</span>
-              <span class="chip">Hyderabad, India</span>
+          </div>
+
+          <!-- Col 2: Architecture Graphic -->
+          <div class="about-img-box">
+            <img src="assets/images/project-sentinelmem.svg" alt="AI Agent Defense and Memory Governance Architecture" loading="lazy" decoding="async" width="400" height="400" />
+          </div>
+
+          <!-- Col 3: Signature Stimulus Yellow Skill Box -->
+          <div class="bg-yellow skill-thumb">
+            <div class="section-title">
+              <h1>My Skills</h1>
+              <p>AI / ML • FastAPI • React • System Design</p>
+            </div>
+
+            <div class="skills-progress-list">
+              <div class="skill-progress-item">
+                <strong>Backend Engineering (FastAPI) <span class="pull-right">95%</span></strong>
+                <div class="progress">
+                  <div class="progress-bar" style="width: 95%;"></div>
+                </div>
+              </div>
+
+              <div class="skill-progress-item">
+                <strong>AI / ML &amp; Agent Governance <span class="pull-right">92%</span></strong>
+                <div class="progress">
+                  <div class="progress-bar" style="width: 92%;"></div>
+                </div>
+              </div>
+
+              <div class="skill-progress-item">
+                <strong>Full-Stack (React &amp; Next.js) <span class="pull-right">88%</span></strong>
+                <div class="progress">
+                  <div class="progress-bar" style="width: 88%;"></div>
+                </div>
+              </div>
+
+              <div class="skill-progress-item">
+                <strong>Databases (PostgreSQL / pgvector) <span class="pull-right">90%</span></strong>
+                <div class="progress">
+                  <div class="progress-bar" style="width: 90%;"></div>
+                </div>
+              </div>
             </div>
           </div>
+
         </div>
       </div>
     </section>
 
     <hr class="section-divider" />
 
-    <!-- Featured Projects Section -->
-    <section id="work" class="section work-section reveal-on-scroll" aria-labelledby="work-heading">
+    <!-- Projects Section (Stimulus Service Style Card Grid) -->
+    <section id="work" class="section reveal-on-scroll">
       <div class="container">
-        <div class="section-header">
-          <p class="section-tagline">Engineered Systems &amp; Live Applications</p>
-          <h2 id="work-heading" class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">Real-world applications showcasing AI matching, quantum simulations, full-stack architecture, and trustworthy memory governance.</p>
+        <div class="section-title">
+          <h1>Featured Projects</h1>
+          <p class="color-yellow">Live Deployments, AI Defense &amp; Quantum Computing</p>
         </div>
 
         <!-- Filter Bar -->
@@ -290,7 +338,7 @@
 
               <div class="project-actions-group">
                 <div class="project-buttons-row">
-                  <a href="https://github.com/Anirudh9247" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                  <a href="https://github.com/Anirudh9247" class="btn btn-success" target="_blank" rel="noopener noreferrer">
                     <span>Research Specs</span>
                     <span aria-hidden="true">↗</span>
                   </a>
@@ -327,7 +375,7 @@
 
               <div class="project-actions-group">
                 <div class="project-buttons-row">
-                  <a href="#education" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                  <a href="#education" class="btn btn-success" target="_blank" rel="noopener noreferrer">
                     <span>Research Paper</span>
                     <span aria-hidden="true">↗</span>
                   </a>
@@ -364,7 +412,7 @@
 
               <div class="project-actions-group">
                 <div class="project-buttons-row">
-                  <a href="https://github.com/Gayathri2608-hub/DogeshSignal" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                  <a href="https://github.com/Gayathri2608-hub/DogeshSignal" class="btn btn-success" target="_blank" rel="noopener noreferrer">
                     <span>View Specs</span>
                     <span aria-hidden="true">↗</span>
                   </a>
@@ -383,13 +431,12 @@
 
     <hr class="section-divider" />
 
-    <!-- Skills Section -->
-    <section id="skills" class="section skills-section reveal-on-scroll" aria-labelledby="skills-heading">
+    <!-- Skills Taxonomy Section -->
+    <section id="skills" class="section reveal-on-scroll">
       <div class="container">
-        <div class="section-header">
-          <p class="section-tagline">Technical Stack</p>
-          <h2 id="skills-heading" class="section-title">Skills &amp; Technologies</h2>
-          <p class="section-subtitle">Categorized technologies I use for production development and interviews.</p>
+        <div class="section-title">
+          <h1>Technical Skills</h1>
+          <p class="color-yellow">Categorized Competencies &amp; Toolchains</p>
         </div>
 
         <div class="skills-grid">
@@ -491,209 +538,257 @@
 
     <hr class="section-divider" />
 
-    <!-- Work Experience Section -->
-    <section id="experience" class="section experience-section reveal-on-scroll" aria-labelledby="experience-heading">
+    <!-- Experience Section (Stimulus Media List) -->
+    <section id="experience" class="section reveal-on-scroll">
       <div class="container">
-        <div class="section-header">
-          <p class="section-tagline">Industry Experience</p>
-          <h2 id="experience-heading" class="section-title">Work Experience</h2>
-          <p class="section-subtitle">Real-world production engineering with microservices, JWT security, and API optimization.</p>
-        </div>
-
-        <div class="timeline-track">
-          <!-- Role: Specz.co -->
-          <div class="timeline-entry">
-            <div class="timeline-node"></div>
-            <div class="timeline-header">
-              <h3 class="timeline-role-title">Full Stack Developer Intern</h3>
-              <time class="timeline-period">Jun 2026 — Present</time>
-            </div>
-            <p class="timeline-company-name">Specz.co</p>
-            <ul class="timeline-details">
-              <li>Developed and maintained full-stack web applications using modern frontend and backend technologies, building scalable REST APIs and responsive user interfaces.</li>
-              <li>Collaborated on feature development, API integration, JWT authentication workflows, debugging, and deployment pipelines using Git-based practices.</li>
-              <li>Optimized database queries and JSON payload structures, improving overall application load times by 25%.</li>
-            </ul>
+        <div class="stimulus-split-row">
+          
+          <!-- Visual Preview Box -->
+          <div class="about-img-box" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden;">
+            <img src="assets/images/project-mentormesh.svg" alt="Specz.co Full Stack Internship Architecture" loading="lazy" decoding="async" width="600" height="400" />
           </div>
+
+          <!-- Experience Thumb Media -->
+          <div class="experience-thumb">
+            <div class="section-title">
+              <h1>My Experiences</h1>
+              <p class="color-yellow">Industry Work &amp; Production Engineering</p>
+            </div>
+
+            <div class="media-list">
+              <div class="stimulus-media">
+                <div class="media-icon" aria-hidden="true">💻</div>
+                <div class="media-body">
+                  <h3 class="media-heading">Full Stack Developer Intern <small>Jun 2026 — Present</small></h3>
+                  <p class="color-yellow" style="font-weight: 600; margin-bottom: 0.35rem;">Specz.co</p>
+                  <ul>
+                    <li>Developed and maintained full-stack web applications using modern frontend and backend technologies, building scalable REST APIs and responsive user interfaces.</li>
+                    <li>Collaborated on feature development, API integration, JWT authentication workflows, debugging, and deployment pipelines using Git-based practices.</li>
+                    <li>Optimized database queries and JSON payload structures, improving overall application load times by 25%.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
     <hr class="section-divider" />
 
-    <!-- Education & Research Section -->
-    <section id="education" class="section education-section reveal-on-scroll" aria-labelledby="education-heading">
+    <!-- Education & Credentials Section (Stimulus Split Media) -->
+    <section id="education" class="section reveal-on-scroll">
       <div class="container">
-        <div class="section-header">
-          <p class="section-tagline">Academic Foundation &amp; Credentials</p>
-          <h2 id="education-heading" class="section-title">Education &amp; Credentials</h2>
-          <p class="section-subtitle">Academic degrees, industry certifications, published research, and hackathons.</p>
-        </div>
-
-        <div class="education-grid">
-          <!-- B.Tech in Computer Science Engineering (AI & ML) -->
-          <div class="education-card">
-            <div>
-              <div class="education-header">
-                <h3 class="education-degree">B.Tech in Computer Science Engineering (AI & ML)</h3>
-                <span class="grade-badge">CGPA: 8.78 / 10</span>
-              </div>
-              <p class="education-institution">ACE Engineering College, Hyderabad</p>
-              <p class="education-year">2023 — 2027</p>
+        <div class="stimulus-split-row">
+          
+          <!-- Education Media List -->
+          <div class="education-thumb">
+            <div class="section-title">
+              <h1>My Education</h1>
+              <p class="color-yellow">Academic Degrees &amp; Honors</p>
             </div>
-            <div class="education-coursework">
-              <p>Data Structures & Algorithms, Operating Systems, DBMS, Computer Networks (TCP/IP, OSI), OOP, Software Engineering, Machine Learning.</p>
+
+            <div class="media-list">
+              <div class="stimulus-media">
+                <div class="media-icon" aria-hidden="true">🎓</div>
+                <div class="media-body">
+                  <h3 class="media-heading">B.Tech in Computer Science Engineering (AI & ML) <small>CGPA: 8.78 / 10</small></h3>
+                  <p class="color-yellow" style="font-weight: 600; margin-bottom: 0.25rem;">ACE Engineering College, Hyderabad (2023 — 2027)</p>
+                  <p>Data Structures & Algorithms, Operating Systems, DBMS, Computer Networks (TCP/IP, OSI), OOP, Software Engineering, Machine Learning.</p>
+                </div>
+              </div>
+
+              <div class="stimulus-media">
+                <div class="media-icon" aria-hidden="true">🎓</div>
+                <div class="media-body">
+                  <h3 class="media-heading">Intermediate (MPC) <small>Score: 93%</small></h3>
+                  <p class="color-yellow" style="font-weight: 600; margin-bottom: 0.25rem;">Keshav Smarak Junior College (State Board) (2021 — 2023)</p>
+                  <p>Mathematics, Physics, Chemistry (MPC) with distinction in analytical and mathematical problem solving.</p>
+                </div>
+              </div>
+
+              <div class="stimulus-media">
+                <div class="media-icon" aria-hidden="true">🎓</div>
+                <div class="media-body">
+                  <h3 class="media-heading">Secondary School Certificate (SSC) <small>GPA: 10.0 / 10</small></h3>
+                  <p class="color-yellow" style="font-weight: 600; margin-bottom: 0.25rem;">Gautami Group of Schools (2011 — 2021)</p>
+                  <p>Foundational STEM and mathematics education with perfect academic honors (10.0 GPA).</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Intermediate (MPC) -->
-          <div class="education-card">
-            <div>
-              <div class="education-header">
-                <h3 class="education-degree">Intermediate (MPC)</h3>
-                <span class="grade-badge">Score: 93%</span>
-              </div>
-              <p class="education-institution">Keshav Smarak Junior College (State Board)</p>
-              <p class="education-year">2021 — 2023</p>
+          <!-- Industry Certifications Media List -->
+          <div class="education-thumb">
+            <div class="section-title">
+              <h1>Certifications</h1>
+              <p class="color-yellow">Google &amp; Cisco Credentials</p>
             </div>
-            <div class="education-coursework">
-              <p>Mathematics, Physics, Chemistry (MPC) with distinction in analytical and mathematical problem solving.</p>
+
+            <div class="media-list">
+              <div class="stimulus-media">
+                <div class="media-icon" aria-hidden="true">📜</div>
+                <div class="media-body">
+                  <h3 class="media-heading">AI-ML Virtual Internship</h3>
+                  <p class="color-yellow" style="font-weight: 600; margin-bottom: 0.2rem;">Google</p>
+                  <p class="cert-tag">Artificial Intelligence & ML</p>
+                </div>
+              </div>
+
+              <div class="stimulus-media">
+                <div class="media-icon" aria-hidden="true">📜</div>
+                <div class="media-body">
+                  <h3 class="media-heading">Python Essentials</h3>
+                  <p class="color-yellow" style="font-weight: 600; margin-bottom: 0.2rem;">Cisco Networking Academy</p>
+                  <p class="cert-tag">Python Programming</p>
+                </div>
+              </div>
+
+              <div class="stimulus-media">
+                <div class="media-icon" aria-hidden="true">📜</div>
+                <div class="media-body">
+                  <h3 class="media-heading">CCNA Coursework</h3>
+                  <p class="color-yellow" style="font-weight: 600; margin-bottom: 0.2rem;">Cisco</p>
+                  <p class="cert-tag">Networking & Protocols</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Secondary School Certificate (SSC) -->
-          <div class="education-card">
-            <div>
-              <div class="education-header">
-                <h3 class="education-degree">Secondary School Certificate (SSC)</h3>
-                <span class="grade-badge">GPA: 10.0 / 10</span>
-              </div>
-              <p class="education-institution">Gautami Group of Schools</p>
-              <p class="education-year">2011 — 2021</p>
-            </div>
-            <div class="education-coursework">
-              <p>Foundational STEM and mathematics education with perfect academic honors (10.0 GPA).</p>
-            </div>
-          </div>
         </div>
 
         <!-- Research Publication Spotlight -->
-        <div class="publication-card" style="margin-top: 2rem;">
-          <div class="pub-badge-row">
-            <span class="pub-badge">Published Research Paper</span>
-            <span class="pub-year">IJSREM Journal • 2026</span>
+        <div class="publication-card" style="background-color: var(--bg-surface); border: 1px solid var(--border-medium); border-left: 4px solid var(--stimulus-yellow); border-radius: var(--radius-md); padding: 1.5rem; margin-top: 2rem;">
+          <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
+            <span class="tech-tag" style="background-color: var(--stimulus-yellow); color: #121212; font-weight: 700;">Published Research Paper</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">IJSREM Journal • 2026</span>
           </div>
-          <h3 class="pub-title">"Design and Analysis of a Quantum Random Number Platform"</h3>
-          <p class="pub-journal">Published in the International Journal of Scientific Research in Engineering and Management (IJSREM).</p>
-          <p class="pub-description">Co-authored research analyzing quantum entropy bitstreams generated via IBM Qiskit against classical pseudo-randomness using the NIST SP 800-22 test suite.</p>
-        </div>
-
-        <!-- Industry Certifications -->
-        <div style="margin-top: 2rem;">
-          <p class="section-tagline">Industry Credentials</p>
-          <h3 class="section-title" style="font-size: var(--text-lg); margin-bottom: 0.75rem;">Certifications</h3>
-          <div class="certifications-grid">
-          <div class="certification-card">
-            <span class="cert-issuer">Google</span>
-            <h4 class="cert-title">AI-ML Virtual Internship</h4>
-            <span class="cert-tag">Artificial Intelligence & ML</span>
-          </div>
-          <div class="certification-card">
-            <span class="cert-issuer">Cisco Networking Academy</span>
-            <h4 class="cert-title">Python Essentials</h4>
-            <span class="cert-tag">Python Programming</span>
-          </div>
-          <div class="certification-card">
-            <span class="cert-issuer">Cisco</span>
-            <h4 class="cert-title">CCNA Coursework</h4>
-            <span class="cert-tag">Networking & Protocols</span>
-          </div>
-          </div>
+          <h3 style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.35rem;">"Design and Analysis of a Quantum Random Number Platform"</h3>
+          <p class="color-yellow" style="font-size: 0.825rem; font-weight: 600; margin-bottom: 0.35rem;">Published in the International Journal of Scientific Research in Engineering and Management (IJSREM).</p>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">Co-authored research analyzing quantum entropy bitstreams generated via IBM Qiskit against classical pseudo-randomness using the NIST SP 800-22 test suite.</p>
         </div>
 
         <!-- Honors & Hackathons -->
         <div style="margin-top: 2rem;">
-          <p class="section-tagline">Recognition &amp; Hackathons</p>
-          <h3 class="section-title" style="font-size: var(--text-lg); margin-bottom: 0.75rem;">Honors &amp; Camps</h3>
-          <div class="achievements-grid">
-          <div class="achievement-card">
-            <div class="achievement-icon" aria-hidden="true">✦</div>
-            <div class="achievement-content">
-              <h4>Published Research Paper (IJSREM, 2026)</h4>
-              <p>Co-authored and published research on "Design and Analysis of a Quantum Random Number Platform".</p>
-            </div>
+          <div class="section-title" style="margin-bottom: 1rem;">
+            <h1 style="font-size: 1.25rem;">Honors &amp; Hackathons</h1>
+            <p class="color-yellow">Competitive Events &amp; AI Builder Camps</p>
           </div>
-          <div class="achievement-card">
-            <div class="achievement-icon" aria-hidden="true">✦</div>
-            <div class="achievement-content">
-              <h4>OpenAI x Outskill AI Builders Hackathon</h4>
-              <p>Participated in building agentic AI architectures and intelligent workflow prototypes.</p>
+          <div class="certifications-grid">
+            <div class="certification-card">
+              <span class="cert-issuer">HONORS &amp; HACKATHONS</span>
+              <h4 class="cert-title">Published Research Paper (IJSREM, 2026)</h4>
+              <span class="cert-tag">Co-authored and published research on "Design and Analysis of a Quantum Random Number Platform".</span>
             </div>
-          </div>
-          <div class="achievement-card">
-            <div class="achievement-icon" aria-hidden="true">✦</div>
-            <div class="achievement-content">
-              <h4>Google Cloud Build with AI Agent Builder Camp</h4>
-              <p>Attended intensive agent development workshop by GeeksforGeeks & Google Cloud (2025).</p>
+            <div class="certification-card">
+              <span class="cert-issuer">HONORS &amp; HACKATHONS</span>
+              <h4 class="cert-title">OpenAI x Outskill AI Builders Hackathon</h4>
+              <span class="cert-tag">Participated in building agentic AI architectures and intelligent workflow prototypes.</span>
             </div>
-          </div>
+            <div class="certification-card">
+              <span class="cert-issuer">HONORS &amp; HACKATHONS</span>
+              <h4 class="cert-title">Google Cloud Build with AI Agent Builder Camp</h4>
+              <span class="cert-tag">Attended intensive agent development workshop by GeeksforGeeks & Google Cloud (2025).</span>
+            </div>
           </div>
         </div>
+
       </div>
     </section>
 
     <hr class="section-divider" />
 
-    <!-- Contact Section -->
-    <section id="contact" class="section contact-section reveal-on-scroll" aria-labelledby="contact-heading">
+    <!-- Quotes Section (Stimulus Parallax Quote) -->
+    <section id="quotes" class="quotes-section reveal-on-scroll">
       <div class="container">
-        <div class="contact-card-wrapper">
-          <h2 id="contact-heading" class="contact-headline">Let's build something useful.</h2>
-          <p class="contact-lead">
-            Interested in working together or hiring for SDE &amp; AI/ML engineering roles? Reach out directly—my inbox is always open.
-          </p>
+        <div class="quotes-icon" aria-hidden="true">★ ★ ★ ★ ★</div>
+        <h2 class="quotes-heading">"Passionate about building scalable backend systems, AI-powered applications, and production-ready software solutions."</h2>
+        <p class="quotes-author">Alimineti Anirudh — AI/ML Engineer & Full-Stack Developer</p>
+      </div>
+    </section>
 
-          <div class="clipboard-interactive-box">
-            <span id="email-address-text" class="clipboard-text">anirudhsriramulu92@gmail.com</span>
-            <button id="copy-email-btn" type="button" class="btn btn-secondary" aria-label="Copy email address to clipboard" title="Copy email address">
-              <span>Copy Email</span>
-              <span aria-hidden="true">📋</span>
-            </button>
+    <hr class="section-divider" />
+
+    <!-- Contact Section (Stimulus 3-Column Split) -->
+    <section id="contact" class="section reveal-on-scroll">
+      <div class="container">
+        <div class="contact-grid">
+          
+          <!-- Col 1: Direct Message & 1-Click Clipboard Copy -->
+          <div class="contact-form-box">
+            <div class="section-title">
+              <h1>Say Hello..</h1>
+              <p class="color-yellow">Open for SDE &amp; AI/ML Engineering Opportunities</p>
+            </div>
+
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+              Interested in collaborating or discussing engineering roles? Reach out directly—my inbox is always open.
+            </p>
+
+            <div class="clipboard-interactive-box">
+              <span id="email-address-text" class="clipboard-text">anirudhsriramulu92@gmail.com</span>
+              <button id="copy-email-btn" type="button" class="btn btn-success" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;" aria-label="Copy email address to clipboard" title="Copy email address">
+                <span>Copy</span>
+                <span aria-hidden="true">📋</span>
+              </button>
+            </div>
+
+            <a href="mailto:anirudhsriramulu92@gmail.com" class="btn btn-success" style="width: 100%; text-align: center;">
+              <span>Send Direct Email ✉</span>
+            </a>
           </div>
 
-          <div class="social-links-bar">
-            <a href="mailto:anirudhsriramulu92@gmail.com" class="social-pill-link" title="Send email">
-              <span>Email Me</span>
-              <span aria-hidden="true">✉</span>
-            </a>
-            <a href="https://linkedin.com/in/alimineti-anirudh" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="LinkedIn Profile">
-              <span>LinkedIn</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="https://github.com/Anirudh9247" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="GitHub Profile">
-              <span>GitHub</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="LeetCode Profile">
-              <span>LeetCode</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="https://codeforces.com" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="Codeforces Profile">
-              <span>Codeforces</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="https://codechef.com" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="CodeChef Profile">
-              <span>CodeChef</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="https://hackerrank.com" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="HackerRank Profile">
-              <span>HackerRank</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+          <!-- Col 2: Contact Visual -->
+          <div class="about-img-box" style="display: flex; align-items: center; justify-content: center; background-color: var(--bg-surface);">
+            <img src="assets/images/project-dogesh.svg" alt="Contact Threat Scanner" loading="lazy" decoding="async" width="400" height="400" />
           </div>
+
+          <!-- Col 3: Direct Social Channels (bg-dark) -->
+          <div class="bg-dark contact-thumb-box">
+            <div class="section-title" style="margin-bottom: 1rem;">
+              <h1 style="font-size: 1.15rem;">Connect</h1>
+              <p class="color-yellow">Coding &amp; Professional Profiles</p>
+            </div>
+
+            <div class="contact-channel-list">
+              <a href="https://linkedin.com/in/alimineti-anirudh" target="_blank" rel="noopener noreferrer" class="contact-channel-item" title="LinkedIn Profile">
+                <span class="channel-icon">◈</span>
+                <span>LinkedIn</span>
+                <span style="margin-left: auto;">↗</span>
+              </a>
+              <a href="https://github.com/Anirudh9247" target="_blank" rel="noopener noreferrer" class="contact-channel-item" title="GitHub Profile">
+                <span class="channel-icon">◈</span>
+                <span>GitHub</span>
+                <span style="margin-left: auto;">↗</span>
+              </a>
+              <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="contact-channel-item" title="LeetCode Profile">
+                <span class="channel-icon">◈</span>
+                <span>LeetCode</span>
+                <span style="margin-left: auto;">↗</span>
+              </a>
+              <a href="https://codeforces.com" target="_blank" rel="noopener noreferrer" class="contact-channel-item" title="Codeforces Profile">
+                <span class="channel-icon">◈</span>
+                <span>Codeforces</span>
+                <span style="margin-left: auto;">↗</span>
+              </a>
+              <a href="https://codechef.com" target="_blank" rel="noopener noreferrer" class="contact-channel-item" title="CodeChef Profile">
+                <span class="channel-icon">◈</span>
+                <span>CodeChef</span>
+                <span style="margin-left: auto;">↗</span>
+              </a>
+              <a href="https://hackerrank.com" target="_blank" rel="noopener noreferrer" class="contact-channel-item" title="HackerRank Profile">
+                <span class="channel-icon">◈</span>
+                <span>HackerRank</span>
+                <span style="margin-left: auto;">↗</span>
+              </a>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
+
   </main>
 
   <!-- Visual Toast Feedback -->
@@ -702,11 +797,15 @@
     <span id="toast-message">Copied to clipboard!</span>
   </div>
 
-  <!-- Site Footer -->
+  <!-- Site Footer (Stimulus Style) -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
       <p>© <span id="year-span">2026</span> Anirudh. Built with semantic HTML, modern CSS &amp; privacy-first principles.</p>
-      <p>Hyderabad, Telangana, India • Semantic HTML • Keyboard-friendly • Privacy-first</p>
+      <div class="footer-social-links">
+        <a href="https://github.com/Anirudh9247" target="_blank" rel="noopener noreferrer" class="footer-social-link">GitHub</a>
+        <a href="https://linkedin.com/in/alimineti-anirudh" target="_blank" rel="noopener noreferrer" class="footer-social-link">LinkedIn</a>
+        <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="footer-social-link">LeetCode</a>
+      </div>
     </div>
   </footer>
 

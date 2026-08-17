@@ -1,14 +1,14 @@
 /* ==========================================================================
-   DESIGN TOKENS & SYSTEM VARIABLES (tokens.css)
+   STIMULUS DESIGN TOKENS & SYSTEM VARIABLES (tokens.css)
    ========================================================================== */
 
 :root {
   /* Font Families */
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Source Sans Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Source Sans Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Fluid Typography Scale (Smooth responsive scaling without layout shift) */
+  /* Fluid Typography Scale */
   --text-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.8125rem);      /* 12px - 13px */
   --text-sm: clamp(0.875rem, 0.82rem + 0.25vw, 0.9375rem);   /* 14px - 15px */
   --text-base: clamp(1rem, 0.95rem + 0.3vw, 1.0625rem);      /* 16px - 17px */
@@ -16,7 +16,7 @@
   --text-xl: clamp(1.35rem, 1.22rem + 0.75vw, 1.625rem);     /* 21.6px - 26px */
   --text-2xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.25rem);       /* 28px - 36px */
   --text-3xl: clamp(2.25rem, 1.85rem + 2vw, 3.25rem);        /* 36px - 52px */
-  --text-hero: clamp(2.75rem, 2.2rem + 3vw, 4.5rem);         /* 44px - 72px */
+  --text-hero: clamp(2.5rem, 2.1rem + 2.8vw, 4.25rem);       /* 40px - 68px */
 
   /* Spacing Scale */
   --space-1: 0.25rem;   /* 4px */
@@ -30,14 +30,13 @@
   --space-12: 3rem;     /* 48px */
   --space-16: 4rem;     /* 64px */
   --space-20: 5rem;     /* 80px */
-  --space-24: 6rem;     /* 96px */
 
   /* Radii */
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
   --radius-full: 9999px;
 
   /* Transitions & Animation Physics */
@@ -48,69 +47,75 @@
   --transition-slow: 0.4s var(--ease-spring);
 
   /* Container Boundaries */
-  --container-max: 1120px;
-  --container-narrow: 800px;
+  --container-max: 1140px;
+  --container-narrow: 820px;
+
+  /* Signature Stimulus Accents */
+  --stimulus-yellow: #f1c40f;
+  --stimulus-yellow-dark: #d4ac0d;
+  --stimulus-green: #2ecc71;
+  --stimulus-cyan: #0ea5e9;
 }
 
 /* ==========================================================================
-   THEME PALETTE 1: Obsidian Slate (Dark Mode - Default)
+   THEME PALETTE 1: Stimulus Dark Mode (Default)
    ========================================================================== */
 :root,
 :root[data-theme="dark"] {
-  --bg-primary: hsl(222, 18%, 8%);            /* #0d1117 - Deepest background */
-  --bg-surface: hsl(222, 16%, 12%);           /* #161b22 - Component card base */
-  --bg-elevated: hsl(222, 14%, 17%);          /* #21262d - Hover & interactive */
-  --bg-glass: hsla(222, 18%, 8%, 0.85);       /* Frosted header backdrop */
+  --bg-primary: #121212;                      /* Deep matte dark */
+  --bg-surface: #1e1e1e;                      /* Stimulus dark block */
+  --bg-elevated: #282828;                     /* Stimulus charcoal */
+  --bg-glass: rgba(18, 18, 18, 0.92);         /* Header frosted backdrop */
   
-  --border-subtle: hsl(222, 12%, 20%);        /* #282e38 - Delicate hairline divider */
-  --border-medium: hsl(222, 12%, 28%);        /* #39424e - Card borders */
-  --border-strong: hsl(222, 14%, 40%);        /* #576272 - Active/Focus border */
+  --border-subtle: #2d2d2d;
+  --border-medium: #3d3d3d;
+  --border-strong: #f1c40f;                   /* Stimulus yellow focus */
 
-  --text-primary: hsl(210, 40%, 98%);         /* #f8fafc - Headings & high-contrast titles */
-  --text-secondary: hsl(215, 20%, 75%);       /* #b4bfce - Readable body text */
-  --text-muted: hsl(215, 14%, 55%);           /* #7b889b - Captions & metadata */
-  --text-inverse: hsl(222, 18%, 8%);
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --text-muted: #888888;
+  --text-inverse: #121212;
 
-  --accent: hsl(200, 98%, 52%);               /* #0ea5e9 - Modern electric cyan */
-  --accent-tint: hsla(200, 98%, 52%, 0.12);
-  --accent-hover: hsl(200, 98%, 62%);
+  --accent: #f1c40f;                          /* Stimulus signature yellow */
+  --accent-tint: rgba(241, 196, 15, 0.14);
+  --accent-hover: #f39c12;
 
-  --success: hsl(152, 68%, 46%);              /* #22c55e - Emerald live badge */
-  --success-tint: hsla(152, 68%, 46%, 0.15);
+  --success: #2ecc71;                         /* Stimulus vibrant green */
+  --success-tint: rgba(46, 204, 113, 0.15);
 
-  --shadow-sm: 0 1px 2px hsla(0, 0%, 0%, 0.4);
-  --shadow-md: 0 4px 12px hsla(0, 0%, 0%, 0.35);
-  --shadow-lg: 0 12px 32px -4px hsla(0, 0%, 0%, 0.5);
-  --shadow-glow: 0 0 24px -4px hsla(200, 98%, 52%, 0.25);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 24px -2px rgba(241, 196, 15, 0.35);
 }
 
 /* ==========================================================================
-   THEME PALETTE 2: Nordic Ceramic (Light Mode)
+   THEME PALETTE 2: Stimulus Light Mode
    ========================================================================== */
 :root[data-theme="light"] {
-  --bg-primary: hsl(210, 20%, 98%);           /* #f8fafc - Crisp alabaster */
-  --bg-surface: hsl(0, 0%, 100%);             /* #ffffff - Card surface */
-  --bg-elevated: hsl(210, 20%, 94%);          /* #ecf1f6 - Interactive hover */
-  --bg-glass: hsla(210, 20%, 98%, 0.88);      /* Frosted header backdrop */
+  --bg-primary: #f9f9f9;                      /* Clean light canvas */
+  --bg-surface: #ffffff;                      /* Crisp card surface */
+  --bg-elevated: #f0f0f0;                     /* Interactive light block */
+  --bg-glass: rgba(249, 249, 249, 0.92);      /* Header frosted backdrop */
 
-  --border-subtle: hsl(210, 16%, 90%);        /* #dfe5ec - Subtle border */
-  --border-medium: hsl(210, 16%, 82%);        /* #c8d3df - Standard border */
-  --border-strong: hsl(210, 16%, 60%);        /* #8c9ba9 - Focus state */
+  --border-subtle: #e5e5e5;
+  --border-medium: #d1d1d1;
+  --border-strong: #d4ac0d;
 
-  --text-primary: hsl(222, 28%, 12%);         /* #161e2e - High-contrast charcoal */
-  --text-secondary: hsl(220, 16%, 32%);       /* #445163 - Readable dark slate */
-  --text-muted: hsl(220, 12%, 52%);           /* #728092 - Captions & dates */
-  --text-inverse: hsl(210, 40%, 98%);
+  --text-primary: #222222;
+  --text-secondary: #555555;
+  --text-muted: #777777;
+  --text-inverse: #ffffff;
 
-  --accent: hsl(215, 90%, 46%);               /* #0d63d8 - Precision Royal Blue */
-  --accent-tint: hsla(215, 90%, 46%, 0.08);
-  --accent-hover: hsl(215, 90%, 40%);
+  --accent: #d4ac0d;                          /* Stimulus gold/yellow */
+  --accent-tint: rgba(212, 172, 13, 0.1);
+  --accent-hover: #b7950b;
 
-  --success: hsl(152, 72%, 36%);              /* #15803d - Refined emerald */
-  --success-tint: hsla(152, 72%, 36%, 0.12);
+  --success: #27ae60;
+  --success-tint: rgba(39, 174, 96, 0.12);
 
-  --shadow-sm: 0 1px 3px hsla(220, 20%, 20%, 0.06);
-  --shadow-md: 0 4px 14px hsla(220, 20%, 20%, 0.08);
-  --shadow-lg: 0 14px 36px -6px hsla(220, 20%, 20%, 0.12);
-  --shadow-glow: 0 0 20px -2px hsla(215, 90%, 46%, 0.2);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 20px -2px rgba(212, 172, 13, 0.25);
 }
