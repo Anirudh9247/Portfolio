@@ -1,0 +1,414 @@
+/* ==========================================================================
+   ZEN & WABI-SABI DESIGN SYSTEM (zen.css)
+   Japanese Minimalist Aesthetics with Emerald (#10B981) & Forest (#064E3B)
+   ========================================================================== */
+
+:root {
+  /* Japanese Zen Color Palette - Light Mode (Default Washi Canvas) */
+  --zen-bg: #FAF9F5;              /* Washi paper ivory canvas */
+  --zen-surface: #F2EFE9;         /* Rice paper / bamboo surface */
+  --zen-surface-elevated: #E8E4DA;/* Elevated stone container */
+  --zen-surface-glass: rgba(250, 249, 245, 0.88);
+  
+  --zen-forest: #064E3B;          /* Primary deep forest green */
+  --zen-emerald: #10B981;         /* Vibrant emerald green */
+  --zen-emerald-hover: #059669;   /* Deep emerald hover */
+  --zen-mint: #6EE7B7;            /* Soft sage mint tint */
+  --zen-emerald-tint: rgba(16, 185, 129, 0.12);
+  --zen-forest-tint: rgba(6, 78, 59, 0.08);
+
+  --zen-text-primary: #111827;    /* Sumi ink black */
+  --zen-text-secondary: #374151;  /* Charcoal slate */
+  --zen-text-muted: #6B7280;      /* Weathered stone gray */
+  --zen-text-inverse: #FFFFFF;
+
+  --zen-border-subtle: #E5E1D5;   /* Subtle sand divider */
+  --zen-border-medium: #D6D0C0;   /* Natural parchment border */
+  --zen-border-emerald: #10B981;  /* Emerald accent outline */
+
+  /* Fonts */
+  --font-zen-title: 'Shippori Mincho', 'Noto Serif JP', 'Cinzel', serif;
+  --font-zen-sans: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-zen-mono: 'JetBrains Mono', monospace;
+
+  /* Shadows & Organic Soft Glows */
+  --zen-shadow-sm: 0 2px 6px rgba(6, 78, 59, 0.05);
+  --zen-shadow-md: 0 8px 24px rgba(6, 78, 59, 0.08);
+  --zen-shadow-lg: 0 16px 40px rgba(6, 78, 59, 0.12);
+  --zen-shadow-emerald: 0 10px 30px -5px rgba(16, 185, 129, 0.35);
+
+  /* Radii */
+  --radius-zen-sm: 6px;
+  --radius-zen-md: 12px;
+  --radius-zen-lg: 20px;
+  --radius-zen-wabi: 28px 8px 24px 10px; /* Intentional Wabi-Sabi asymmetry */
+  --radius-zen-pill: 9999px;
+
+  /* Transitions */
+  --zen-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --zen-trans-fast: 0.2s var(--zen-ease);
+  --zen-trans-normal: 0.35s var(--zen-ease);
+}
+
+/* ==========================================================================
+   ZEN DARK MODE: Charcoal Pine & Glowing Emerald
+   ========================================================================== */
+:root[data-theme="dark"] {
+  --zen-bg: #09100D;              /* Deepest obsidian pine */
+  --zen-surface: #101B17;         /* Charcoal forest surface */
+  --zen-surface-elevated: #172722;/* Elevated pine block */
+  --zen-surface-glass: rgba(9, 16, 13, 0.9);
+
+  --zen-forest: #10B981;          /* Inverse primary becomes glowing emerald */
+  --zen-emerald: #34D399;         /* High-contrast mint emerald */
+  --zen-emerald-hover: #10B981;
+  --zen-mint: #A7F3D0;
+  --zen-emerald-tint: rgba(16, 185, 129, 0.16);
+  --zen-forest-tint: rgba(52, 211, 153, 0.1);
+
+  --zen-text-primary: #F9FAFB;    /* Moon white */
+  --zen-text-secondary: #D1D5DB;  /* Light slate */
+  --zen-text-muted: #9CA3AF;      /* Muted stone */
+  --zen-text-inverse: #09100D;
+
+  --zen-border-subtle: #1F3029;
+  --zen-border-medium: #2C4239;
+  --zen-border-emerald: #10B981;
+
+  --zen-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --zen-shadow-md: 0 8px 28px rgba(0, 0, 0, 0.6);
+  --zen-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.75);
+  --zen-shadow-emerald: 0 0 30px rgba(16, 185, 129, 0.25);
+}
+
+/* Global Reset & Body */
+body {
+  background-color: var(--zen-bg);
+  color: var(--zen-text-secondary);
+  font-family: var(--font-zen-sans);
+  overflow-x: hidden;
+  transition: background-color var(--zen-trans-normal), color var(--zen-trans-normal);
+}
+
+/* Zen Japanese Headings */
+.font-zen-title {
+  font-family: var(--font-zen-title);
+}
+
+.font-zen-sans {
+  font-family: var(--font-zen-sans);
+}
+
+.font-zen-mono {
+  font-family: var(--font-zen-mono);
+}
+
+/* Intentional Asymmetric Wabi-Sabi Shapes */
+.wabi-card {
+  border-radius: var(--radius-zen-wabi);
+  transition: all var(--zen-trans-normal);
+}
+
+.wabi-card-alt {
+  border-radius: 10px 24px 8px 28px;
+  transition: all var(--zen-trans-normal);
+}
+
+.wabi-card:hover, .wabi-card-alt:hover {
+  transform: translateY(-5px);
+  border-color: var(--zen-emerald);
+}
+
+/* Vertical Japanese Typography Accent */
+.zen-vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.35em;
+  font-family: var(--font-zen-title);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Interactive Canvas Hero Background */
+#zen-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.hero-content-wrapper {
+  position: relative;
+  z-index: 2;
+}
+
+/* Staggered Scroll-Triggered Slide-Up Animations */
+.slide-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s var(--zen-ease), transform 0.7s var(--zen-ease);
+  will-change: opacity, transform;
+}
+
+.slide-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Zen Buttons */
+.btn-zen-primary {
+  background-color: var(--zen-forest);
+  color: #FFFFFF;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius-zen-sm);
+  padding: 0.75rem 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all var(--zen-trans-fast);
+  border: 1px solid var(--zen-forest);
+  box-shadow: var(--zen-shadow-sm);
+}
+
+.btn-zen-primary:hover {
+  background-color: var(--zen-emerald);
+  border-color: var(--zen-emerald);
+  transform: translateY(-2px);
+  box-shadow: var(--zen-shadow-emerald);
+}
+
+.btn-zen-secondary {
+  background-color: var(--zen-surface);
+  color: var(--zen-text-primary);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius-zen-sm);
+  padding: 0.75rem 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all var(--zen-trans-fast);
+  border: 1px solid var(--zen-border-medium);
+}
+
+.btn-zen-secondary:hover {
+  border-color: var(--zen-emerald);
+  color: var(--zen-emerald);
+  transform: translateY(-2px);
+}
+
+.btn-zen-emerald {
+  background-color: var(--zen-emerald);
+  color: #FFFFFF;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius-zen-sm);
+  padding: 0.75rem 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all var(--zen-trans-fast);
+  box-shadow: var(--zen-shadow-emerald);
+}
+
+.btn-zen-emerald:hover {
+  background-color: var(--zen-emerald-hover);
+  transform: translateY(-2px);
+}
+
+/* Zen Timeline Track */
+.zen-timeline-track {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.zen-timeline-track::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--zen-emerald), var(--zen-forest), transparent);
+}
+
+.zen-timeline-item {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+.zen-timeline-dot {
+  position: absolute;
+  left: -2rem;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--zen-bg);
+  border: 3px solid var(--zen-emerald);
+  box-shadow: 0 0 0 4px var(--zen-emerald-tint);
+}
+
+/* Sticky Floating Bottom Bar */
+.sticky-bottom-bar {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 990;
+  background: var(--zen-surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--zen-border-medium);
+  border-radius: var(--radius-zen-pill);
+  padding: 0.5rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: var(--zen-shadow-lg);
+  max-width: 92vw;
+  transition: all var(--zen-trans-normal);
+}
+
+/* Lightbox Modal */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background-color: rgba(9, 16, 13, 0.94);
+  backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity 0.3s var(--zen-ease);
+}
+
+.lightbox-modal.active {
+  display: flex;
+  opacity: 1;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  background-color: var(--zen-surface);
+  border: 1px solid var(--zen-border-medium);
+  border-radius: var(--radius-zen-lg);
+  overflow: hidden;
+  box-shadow: var(--zen-shadow-lg);
+  transform: scale(0.95);
+  transition: transform 0.3s var(--zen-ease);
+}
+
+.lightbox-modal.active .lightbox-content {
+  transform: scale(1);
+}
+
+.lightbox-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all var(--zen-trans-fast);
+}
+
+.lightbox-close-btn:hover {
+  background-color: var(--zen-emerald);
+  transform: scale(1.1);
+}
+
+/* Back to Top Button */
+.back-to-top-btn {
+  position: fixed;
+  bottom: 5.5rem;
+  right: 1.5rem;
+  z-index: 980;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: var(--zen-surface);
+  color: var(--zen-forest);
+  border: 1px solid var(--zen-border-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--zen-shadow-md);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: all var(--zen-trans-normal);
+}
+
+.back-to-top-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+  background-color: var(--zen-emerald);
+  color: #FFFFFF;
+  border-color: var(--zen-emerald);
+  transform: translateY(-3px);
+  box-shadow: var(--zen-shadow-emerald);
+}
+
+/* Toast */
+.zen-toast {
+  position: fixed;
+  bottom: 5.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 10001;
+  background-color: var(--zen-forest);
+  color: #FFFFFF;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius-zen-pill);
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: var(--zen-shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--zen-trans-normal);
+  border: 1px solid var(--zen-emerald);
+}
+
+.zen-toast.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}

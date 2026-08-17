@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Metadata -->
+  <title>Projects | Anirudh — AI/ML Engineer &amp; Full-Stack Developer</title>
+  <meta name="description" content="Explore engineered software systems, AI agent memory defense frameworks, and live applications created by Alimineti Anirudh." />
+  <meta name="author" content="Alimineti Anirudh" />
+
+  <!-- Favicon Suite -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/images/apple-touch-icon.png" />
+
+  <!-- Google Fonts: Shippori Mincho, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            forest: '#064E3B',
+            'forest-dark': '#022c22',
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b'
+            }
+          },
+          fontFamily: {
+            zen: ['Shippori Mincho', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Zen Stylesheet -->
+  <link rel="stylesheet" href="css/zen.css" />
+</head>
+<body class="min-h-screen relative selection:bg-emerald-500 selection:text-white">
+
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-to-content">Skip to content</a>
+
+  <!-- Fixed Zen Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#FAF9F5]/90 dark:bg-[#09100D]/90 backdrop-blur-md border-b border-stone-200/70 dark:border-stone-800/80 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-3 group" aria-label="Anirudh Homepage">
+        <span class="w-10 h-10 rounded-xl bg-forest dark:bg-emerald-500 text-white dark:text-forest-dark flex items-center justify-center font-zen font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+          創
+        </span>
+        <div class="flex flex-col">
+          <span class="font-zen font-bold text-xl tracking-wide text-stone-900 dark:text-stone-100 group-hover:text-emerald-600 transition-colors">
+            ANIRUDH<span class="text-emerald-500">.</span>
+          </span>
+          <span class="text-[10px] tracking-widest uppercase font-mono text-stone-700 dark:text-stone-400">AI/ML &amp; SDE</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
+        <a href="index.html" class="text-sm font-semibold tracking-wider uppercase text-stone-600 dark:text-stone-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Home</a>
+        <a href="about.html" class="text-sm font-semibold tracking-wider uppercase text-stone-600 dark:text-stone-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">About</a>
+        <a href="projects.html" class="text-sm font-bold tracking-wider uppercase text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500 pb-1">Projects</a>
+        <a href="contact.html" class="text-sm font-semibold tracking-wider uppercase text-stone-600 dark:text-stone-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Items & Theme Toggle -->
+      <div class="flex items-center gap-3">
+        <button type="button" class="theme-toggle-btn w-10 h-10 rounded-lg bg-stone-100 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 flex items-center justify-center hover:border-emerald-500 transition-colors" aria-label="Toggle color theme" title="Toggle color theme">
+          <span class="theme-icon text-lg">☾</span>
+        </button>
+
+        <a href="assets/docs/resume.pdf" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex btn-zen-primary text-xs py-2.5 px-4 shadow-sm" title="View PDF Resume">
+          <span>Resume</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Mobile Menu Trigger Button -->
+        <button id="zen-mobile-btn" type="button" class="md:hidden w-10 h-10 rounded-lg bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-800 dark:text-stone-200 flex items-center justify-center" aria-label="Open mobile menu" aria-expanded="false">
+          <span class="text-xl">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="zen-mobile-drawer" class="hidden md:hidden fixed inset-0 top-20 bg-[#FAF9F5]/98 dark:bg-[#09100D]/98 z-40 p-6 flex-col gap-6 backdrop-blur-xl border-t border-stone-200 dark:border-stone-800">
+    <a href="index.html" class="zen-mobile-link text-lg font-zen font-bold text-stone-800 dark:text-stone-200">01 // HOME</a>
+    <a href="about.html" class="zen-mobile-link text-lg font-zen font-bold text-stone-800 dark:text-stone-200">02 // ABOUT &amp; JOURNEY</a>
+    <a href="projects.html" class="zen-mobile-link text-lg font-zen font-bold text-emerald-600 dark:text-emerald-400">03 // FEATURED PROJECTS</a>
+    <a href="contact.html" class="zen-mobile-link text-lg font-zen font-bold text-stone-800 dark:text-stone-200">04 // CONTACT &amp; HARMONY</a>
+    <div class="pt-6 border-t border-stone-200 dark:border-stone-800 flex flex-col gap-4">
+      <a href="assets/docs/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-zen-primary text-center justify-center">View Resume PDF ↗</a>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main id="main-content" class="pt-28 pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+
+    <!-- Header Title -->
+    <div class="mb-12 slide-up">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-xs font-mono font-bold tracking-widest uppercase mb-4 border border-stone-200 dark:border-stone-700">
+        <span>作品一覧 // WORK &amp; SYSTEMS</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-zen font-bold text-stone-900 dark:text-stone-100 leading-tight">
+        Engineered Systems &amp; <span class="text-forest dark:text-emerald-400">Case Studies</span>.
+      </h1>
+      <p class="text-stone-600 dark:text-stone-300 text-base sm:text-lg mt-3 max-w-3xl leading-relaxed">
+        Production applications, AI agent memory defense frameworks, and quantum entropy benchmarks built for reliability, performance, and security.
+      </p>
+    </div>
+
+    <!-- Category Filter Bar -->
+    <div class="flex flex-wrap gap-2 mb-12 slide-up" role="tablist" aria-label="Filter Projects">
+      <button type="button" class="zen-filter-btn px-4 py-2 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-emerald-600 text-white border border-emerald-600 transition-all" data-filter="all">
+        All Projects
+      </button>
+      <button type="button" class="zen-filter-btn px-4 py-2 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 hover:border-emerald-500 transition-all" data-filter="live">
+        🟢 Live Deployed (1)
+      </button>
+      <button type="button" class="zen-filter-btn px-4 py-2 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 hover:border-emerald-500 transition-all" data-filter="ai">
+        AI / ML &amp; LLMs
+      </button>
+      <button type="button" class="zen-filter-btn px-4 py-2 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 hover:border-emerald-500 transition-all" data-filter="backend">
+        Backend &amp; APIs
+      </button>
+      <button type="button" class="zen-filter-btn px-4 py-2 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700 hover:border-emerald-500 transition-all" data-filter="research">
+        Research &amp; Quantum
+      </button>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+      
+      <!-- Project 1: MentorMesh -->
+      <article class="zen-project-item p-7 rounded-[28px_10px_22px_14px] bg-stone-100/60 dark:bg-stone-800/40 border-2 border-emerald-500/70 hover:border-emerald-500 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between slide-up" data-categories="live ai backend">
+        <div>
+          <div class="relative rounded-2xl overflow-hidden aspect-[16/9] mb-6 bg-stone-200 dark:bg-stone-900 group cursor-pointer border border-stone-200 dark:border-stone-700" data-lightbox-src="assets/images/project-mentormesh.svg" data-lightbox-title="MentorMesh — AI Mentor Discovery Platform Architecture">
+            <img src="assets/images/project-mentormesh.svg" alt="MentorMesh System Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <div class="absolute top-3 right-3 px-3 py-1 rounded-md bg-emerald-600 text-white text-xs font-mono font-bold tracking-wider shadow-md">
+              LIVE IN PRODUCTION
+            </div>
+            <div class="absolute inset-0 bg-forest/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold font-mono">
+              Click to view architecture diagram 🔍
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">FastAPI</span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">React</span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">Claude AI</span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">PostgreSQL</span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">Tailwind CSS</span>
+          </div>
+
+          <h3 class="text-2xl font-zen font-bold text-stone-900 dark:text-white mb-2">MentorMesh — AI Mentor Matching Platform</h3>
+          
+          <div class="p-3 rounded-lg bg-stone-200/60 dark:bg-stone-900/60 border-l-4 border-l-emerald-500 text-xs font-mono text-stone-700 dark:text-stone-300 mb-4">
+            🟢 Live Deployed • Sub-50ms API response • PostgreSQL
+          </div>
+
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-6">
+            A full-stack mentor discovery engine combining Claude AI semantic vector matching with high-throughput FastAPI REST services, multi-role JWT authentication, and relational session scheduling.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-stone-200 dark:border-stone-700 flex items-center justify-between flex-wrap gap-3">
+          <div class="flex items-center gap-2">
+            <a href="https://mentor-mesh.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-zen-emerald text-xs py-2 px-4">
+              <span>Visit Live App</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/Anirudh9247/MentorMesh" target="_blank" rel="noopener noreferrer" class="btn-zen-secondary text-xs py-2 px-4">
+              <span>GitHub Code</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <a href="https://dashboard.render.com/web/srv-d8dd5gurnols7397ldfg" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-stone-500 dark:text-stone-400 hover:text-emerald-500">
+            Render Dashboard ↗
+          </a>
+        </div>
+      </article>
+
+      <!-- Project 2: SentinelMem -->
+      <article class="zen-project-item p-7 rounded-[14px_28px_10px_22px] bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700 hover:border-emerald-500 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between slide-up" data-categories="ai research backend">
+        <div>
+          <div class="relative rounded-2xl overflow-hidden aspect-[16/9] mb-6 bg-stone-200 dark:bg-stone-900 group cursor-pointer border border-stone-200 dark:border-stone-700" data-lightbox-src="assets/images/project-sentinelmem.svg" data-lightbox-title="SentinelMem — AI Agent Memory Defense Architecture">
+            <img src="assets/images/project-sentinelmem.svg" alt="SentinelMem Defense Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <div class="absolute top-3 right-3 px-3 py-1 rounded-md bg-stone-900 text-emerald-400 border border-emerald-500 text-xs font-mono font-bold tracking-wider">
+              ACTIVE RESEARCH
+            </div>
+            <div class="absolute inset-0 bg-forest/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold font-mono">
+              Click to view architecture diagram 🔍
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">PyTorch</span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">AI Agents</span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">pgvector</span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">FastAPI</span>
+          </div>
+
+          <h3 class="text-2xl font-zen font-bold text-stone-900 dark:text-white mb-2">SentinelMem — Agent Memory Defense</h3>
+
+          <div class="p-3 rounded-lg bg-stone-200/60 dark:bg-stone-900/60 border-l-4 border-l-forest dark:border-l-emerald-500 text-xs font-mono text-stone-700 dark:text-stone-300 mb-4">
+            🛡️ Active Research Project • PyTorch &amp; pgvector • &lt;14ms latency
+          </div>
+
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-6">
+            Persistent memory governance and defensive filtration layer designed to protect autonomous LLM agents against persistent memory poisoning, instruction drift, and unauthorized memory injection attacks.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-stone-200 dark:border-stone-700 flex items-center justify-between flex-wrap gap-3">
+          <a href="https://github.com/Anirudh9247" target="_blank" rel="noopener noreferrer" class="btn-zen-primary text-xs py-2 px-4">
+            <span>Research Specs</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="https://github.com/Anirudh9247" target="_blank" rel="noopener noreferrer" class="btn-zen-secondary text-xs py-2 px-4">
+            <span>GitHub Repo</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Project 3: QRNG -->
+      <article class="zen-project-item p-7 rounded-[18px_16px_26px_12px] bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700 hover:border-emerald-500 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between slide-up" data-categories="research backend">
+        <div>
+          <div class="relative rounded-2xl overflow-hidden aspect-[16/9] mb-6 bg-stone-200 dark:bg-stone-900 group cursor-pointer border border-stone-200 dark:border-stone-700" data-lightbox-src="assets/images/project-qrng.svg" data-lightbox-title="Quantum Random Number Generator (QRNG) Platform">
+            <img src="assets/images/project-qrng.svg" alt="QRNG System Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <div class="absolute top-3 right-3 px-3 py-1 rounded-md bg-stone-900 text-stone-200 text-xs font-mono font-bold tracking-wider">
+              PUBLISHED RESEARCH
+            </div>
+            <div class="absolute inset-0 bg-forest/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold font-mono">
+              Click to view architecture diagram 🔍
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">Qiskit</span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">Python</span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">Next.js</span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">PostgreSQL</span>
+          </div>
+
+          <h3 class="text-2xl font-zen font-bold text-stone-900 dark:text-white mb-2">Quantum Random Number Generator (QRNG)</h3>
+
+          <div class="p-3 rounded-lg bg-stone-200/60 dark:bg-stone-900/60 border-l-4 border-l-forest dark:border-l-emerald-500 text-xs font-mono text-stone-700 dark:text-stone-300 mb-4">
+            Published in IJSREM '26 • Qiskit-Aer &amp; Recharts • Docker
+          </div>
+
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-6">
+            Quantum randomness platform comparing true quantum entropy bitstreams generated via IBM Qiskit against classical PRNG generators, evaluated across NIST SP 800-22 statistical batteries.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-stone-200 dark:border-stone-700 flex items-center justify-between flex-wrap gap-3">
+          <a href="about.html#publications" class="btn-zen-primary text-xs py-2 px-4">
+            <span>Research Paper</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="https://github.com/Anirudh9247/qrng_interactive" target="_blank" rel="noopener noreferrer" class="btn-zen-secondary text-xs py-2 px-4">
+            <span>GitHub Code</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Project 4: DogeshSignal -->
+      <article class="zen-project-item p-7 rounded-[24px_14px_16px_28px] bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700 hover:border-emerald-500 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between slide-up" data-categories="ai backend">
+        <div>
+          <div class="relative rounded-2xl overflow-hidden aspect-[16/9] mb-6 bg-stone-200 dark:bg-stone-900 group cursor-pointer border border-stone-200 dark:border-stone-700" data-lightbox-src="assets/images/project-dogesh.svg" data-lightbox-title="DogeshSignal — AI Scam Detection Platform Architecture">
+            <img src="assets/images/project-dogesh.svg" alt="DogeshSignal Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <div class="absolute top-3 right-3 px-3 py-1 rounded-md bg-stone-900 text-stone-200 text-xs font-mono font-bold tracking-wider">
+              GOOGLE AI STUDIO
+            </div>
+            <div class="absolute inset-0 bg-forest/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold font-mono">
+              Click to view architecture diagram 🔍
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">FastAPI</span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">React Vite</span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">Supabase</span>
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">Gemini API</span>
+          </div>
+
+          <h3 class="text-2xl font-zen font-bold text-stone-900 dark:text-white mb-2">DogeshSignal — AI Scam Detection Platform</h3>
+
+          <div class="p-3 rounded-lg bg-stone-200/60 dark:bg-stone-900/60 border-l-4 border-l-forest dark:border-l-emerald-500 text-xs font-mono text-stone-700 dark:text-stone-300 mb-4">
+            Instant Threat Scoring • Google AI Studio • Supabase
+          </div>
+
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-6">
+            AI-powered fraud detection platform leveraging Google AI Studio / Gemini API, REST services, and Razorpay workflow pipelines for deceptive message threat analysis.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-stone-200 dark:border-stone-700 flex items-center justify-between flex-wrap gap-3">
+          <a href="https://github.com/Gayathri2608-hub/DogeshSignal" target="_blank" rel="noopener noreferrer" class="btn-zen-primary text-xs py-2 px-4">
+            <span>View Specs</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="https://github.com/Gayathri2608-hub/DogeshSignal" target="_blank" rel="noopener noreferrer" class="btn-zen-secondary text-xs py-2 px-4">
+            <span>GitHub Code</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+  </main>
+
+  <!-- STICKY FLOATING BOTTOM BAR -->
+  <div class="sticky-bottom-bar">
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span class="text-xs font-mono font-bold text-stone-800 dark:text-stone-200 hidden sm:inline">Active for SDE / AI</span>
+    </div>
+
+    <div class="h-4 w-px bg-stone-300 dark:bg-stone-700 hidden sm:block"></div>
+
+    <div class="flex items-center gap-3">
+      <a href="contact.html" class="text-xs font-bold text-forest dark:text-emerald-400 hover:text-emerald-600 uppercase tracking-wider">
+        Let's Connect ✉
+      </a>
+      <a href="assets/docs/resume.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-emerald-500 uppercase tracking-wider hidden md:inline">
+        Resume ↗
+      </a>
+    </div>
+  </div>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button id="zen-back-to-top" type="button" class="back-to-top-btn" aria-label="Back to top" title="Back to top">
+    <span class="text-lg font-bold">↑</span>
+  </button>
+
+  <!-- IMAGE LIGHTBOX GALLERY MODAL -->
+  <div id="zen-lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true">
+    <div class="lightbox-content">
+      <button id="lightbox-close-btn" class="lightbox-close-btn" aria-label="Close Lightbox">✕</button>
+      <div class="p-6">
+        <h3 id="lightbox-title" class="text-xl font-zen font-bold text-stone-900 dark:text-white mb-4">Project Preview</h3>
+        <div class="rounded-xl overflow-hidden bg-stone-900 border border-stone-700 flex items-center justify-center max-h-[70vh]">
+          <img id="lightbox-img" src="" alt="Project Full Resolution Preview" class="w-full h-auto max-h-[70vh] object-contain" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="zen-toast" class="zen-toast" role="status" aria-live="polite">
+    <span aria-hidden="true">✓</span>
+    <span id="zen-toast-message">Action successful!</span>
+  </div>
+
+  <!-- SITE FOOTER -->
+  <footer class="bg-[#FAF9F5] dark:bg-[#09100D] border-t border-stone-200 dark:border-stone-800 py-12 px-4 sm:px-6 lg:px-8 pb-24">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-stone-500 dark:text-stone-400">
+      <div>
+        <p>© 2026 Alimineti Anirudh. Built with Japanese Wabi-Sabi Aesthetics &amp; Privacy-First Principles.</p>
+        <p class="mt-1">Hyderabad, India • Semantic HTML5 &amp; Tailwind CSS</p>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="https://github.com/Anirudh9247" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 transition-colors">GitHub ↗</a>
+        <a href="https://linkedin.com/in/alimineti-anirudh" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 transition-colors">LinkedIn ↗</a>
+        <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 transition-colors">LeetCode ↗</a>
+        <a href="contact.html" class="hover:text-emerald-600 transition-colors">Contact ✉</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Controller Script -->
+  <script src="js/zen.js"></script>
+</body>
+</html>

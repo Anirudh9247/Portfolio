@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Metadata -->
+  <title>About | Anirudh — AI/ML Engineer &amp; Full-Stack Developer</title>
+  <meta name="description" content="Biography, academic journey, industry credentials, and technical arsenal of Alimineti Anirudh — AI/ML Engineer &amp; Full-Stack Developer." />
+  <meta name="author" content="Alimineti Anirudh" />
+
+  <!-- Favicon Suite -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/images/apple-touch-icon.png" />
+
+  <!-- Google Fonts: Shippori Mincho, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          colors: {
+            forest: '#064E3B',
+            'forest-dark': '#022c22',
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b'
+            }
+          },
+          fontFamily: {
+            zen: ['Shippori Mincho', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Zen Stylesheet -->
+  <link rel="stylesheet" href="css/zen.css" />
+</head>
+<body class="min-h-screen relative selection:bg-emerald-500 selection:text-white">
+
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-to-content">Skip to content</a>
+
+  <!-- Fixed Zen Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#FAF9F5]/90 dark:bg-[#09100D]/90 backdrop-blur-md border-b border-stone-200/70 dark:border-stone-800/80 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-3 group" aria-label="Anirudh Homepage">
+        <span class="w-10 h-10 rounded-xl bg-forest dark:bg-emerald-500 text-white dark:text-forest-dark flex items-center justify-center font-zen font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+          創
+        </span>
+        <div class="flex flex-col">
+          <span class="font-zen font-bold text-xl tracking-wide text-stone-900 dark:text-stone-100 group-hover:text-emerald-600 transition-colors">
+            ANIRUDH<span class="text-emerald-500">.</span>
+          </span>
+          <span class="text-[10px] tracking-widest uppercase font-mono text-stone-700 dark:text-stone-400">AI/ML &amp; SDE</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
+        <a href="index.html" class="text-sm font-semibold tracking-wider uppercase text-stone-600 dark:text-stone-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Home</a>
+        <a href="about.html" class="text-sm font-bold tracking-wider uppercase text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-500 pb-1">About</a>
+        <a href="projects.html" class="text-sm font-semibold tracking-wider uppercase text-stone-600 dark:text-stone-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Projects</a>
+        <a href="contact.html" class="text-sm font-semibold tracking-wider uppercase text-stone-600 dark:text-stone-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Items & Theme Toggle -->
+      <div class="flex items-center gap-3">
+        <button type="button" class="theme-toggle-btn w-10 h-10 rounded-lg bg-stone-100 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 flex items-center justify-center hover:border-emerald-500 transition-colors" aria-label="Toggle color theme" title="Toggle color theme">
+          <span class="theme-icon text-lg">☾</span>
+        </button>
+
+        <a href="assets/docs/resume.pdf" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex btn-zen-primary text-xs py-2.5 px-4 shadow-sm" title="View PDF Resume">
+          <span>Resume</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Mobile Menu Trigger Button -->
+        <button id="zen-mobile-btn" type="button" class="md:hidden w-10 h-10 rounded-lg bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-800 dark:text-stone-200 flex items-center justify-center" aria-label="Open mobile menu" aria-expanded="false">
+          <span class="text-xl">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="zen-mobile-drawer" class="hidden md:hidden fixed inset-0 top-20 bg-[#FAF9F5]/98 dark:bg-[#09100D]/98 z-40 p-6 flex-col gap-6 backdrop-blur-xl border-t border-stone-200 dark:border-stone-800">
+    <a href="index.html" class="zen-mobile-link text-lg font-zen font-bold text-stone-800 dark:text-stone-200">01 // HOME</a>
+    <a href="about.html" class="zen-mobile-link text-lg font-zen font-bold text-emerald-600 dark:text-emerald-400">02 // ABOUT &amp; JOURNEY</a>
+    <a href="projects.html" class="zen-mobile-link text-lg font-zen font-bold text-stone-800 dark:text-stone-200">03 // FEATURED PROJECTS</a>
+    <a href="contact.html" class="zen-mobile-link text-lg font-zen font-bold text-stone-800 dark:text-stone-200">04 // CONTACT &amp; HARMONY</a>
+    <div class="pt-6 border-t border-stone-200 dark:border-stone-800 flex flex-col gap-4">
+      <a href="assets/docs/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-zen-primary text-center justify-center">View Resume PDF ↗</a>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main id="main-content" class="pt-28 pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+
+    <!-- Header Title -->
+    <div class="mb-16 slide-up">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-xs font-mono font-bold tracking-widest uppercase mb-4 border border-stone-200 dark:border-stone-700">
+        <span>自己紹介 // ABOUT ME</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-zen font-bold text-stone-900 dark:text-stone-100 leading-tight">
+        Engineering Scalable Backends with <span class="text-forest dark:text-emerald-400">Zen Rigor</span>.
+      </h1>
+      <p class="text-stone-600 dark:text-stone-300 text-base sm:text-lg mt-4 max-w-3xl leading-relaxed">
+        I am an AI/ML-focused software developer pursuing a B.Tech in Computer Science and Engineering (AI &amp; ML) at ACE Engineering College, with a CGPA of 8.78.
+      </p>
+    </div>
+
+    <!-- Asymmetric Wabi-Sabi Bio Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
+      
+      <!-- Bio Narrative (7 cols) -->
+      <div class="lg:col-span-7 flex flex-col gap-6 text-stone-700 dark:text-stone-300 leading-relaxed slide-up stagger-1">
+        <p>
+          My technical journey is grounded in building scalable architectures, secure REST APIs, and trustworthy artificial intelligence systems. Through production internship experience at <strong class="text-stone-900 dark:text-white">Specz.co</strong>, I have engineered high-concurrency backend services, JWT authorization protocols, and optimized database queries that resulted in a <strong class="text-forest dark:text-emerald-400">25% application speedup</strong>.
+        </p>
+        <p>
+          Beyond web backends, my research endeavors explore the intersection of artificial intelligence and security. In 2026, I co-authored and published peer-reviewed research in the <strong class="text-stone-900 dark:text-white">IJSREM Journal</strong> analyzing quantum entropy bitstreams generated via IBM Qiskit against classical PRNG suites under NIST SP 800-22 benchmark criteria.
+        </p>
+        <p>
+          Currently, I am developing <strong class="text-forest dark:text-emerald-400">SentinelMem</strong>—an active research framework providing persistent memory governance, drift telemetry, and poison injection defense for autonomous LLM agents.
+        </p>
+
+        <!-- Competency Chips -->
+        <div class="flex flex-wrap gap-2 pt-4">
+          <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 text-xs font-mono font-semibold">AI/ML Engineering</span>
+          <span class="px-3 py-1 rounded-full bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-xs font-mono font-semibold">FastAPI Backends</span>
+          <span class="px-3 py-1 rounded-full bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-xs font-mono font-semibold">React &amp; Next.js</span>
+          <span class="px-3 py-1 rounded-full bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-xs font-mono font-semibold">PostgreSQL &amp; pgvector</span>
+          <span class="px-3 py-1 rounded-full bg-forest dark:bg-emerald-600 text-white text-xs font-mono font-semibold">Hyderabad, India</span>
+        </div>
+      </div>
+
+      <!-- Framed Portrait Card (5 cols) -->
+      <div class="lg:col-span-5 flex justify-center slide-up stagger-2">
+        <div class="w-full max-w-sm rounded-[36px_12px_28px_16px] bg-stone-100 dark:bg-stone-800 p-3 border-2 border-stone-200 dark:border-stone-700 shadow-xl">
+          <picture>
+            <source srcset="assets/images/profile-portrait.webp" type="image/webp" />
+            <img src="assets/images/profile.jpg" alt="Alimineti Anirudh Portrait" class="w-full aspect-[4/5] object-cover rounded-[28px_8px_20px_10px]" loading="lazy" />
+          </picture>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TECHNICAL ARSENAL SECTION -->
+    <div class="mb-24 slide-up">
+      <div class="mb-10">
+        <span class="text-xs font-mono font-bold tracking-widest uppercase text-emerald-600 dark:text-emerald-400">01 // ARSENAL</span>
+        <h2 class="text-3xl font-zen font-bold text-stone-900 dark:text-stone-100 mt-1">Technical Skills &amp; Stack</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Languages -->
+        <div class="p-6 rounded-2xl bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700 border-t-4 border-t-forest dark:border-t-emerald-500">
+          <h3 class="font-zen font-bold text-lg text-stone-900 dark:text-white mb-4">Programming Languages</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Python</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Java</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">SQL</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">HTML5 / CSS3</span>
+          </div>
+        </div>
+
+        <!-- Frameworks & Libraries -->
+        <div class="p-6 rounded-2xl bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700 border-t-4 border-t-emerald-500">
+          <h3 class="font-zen font-bold text-lg text-stone-900 dark:text-white mb-4">Frameworks &amp; Libraries</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">FastAPI</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">React</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Next.js</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Tailwind CSS</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Scikit-Learn</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Pandas / NumPy</span>
+          </div>
+        </div>
+
+        <!-- Generative AI & Agents -->
+        <div class="p-6 rounded-2xl bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700 border-t-4 border-t-forest dark:border-t-emerald-500">
+          <h3 class="font-zen font-bold text-lg text-stone-900 dark:text-white mb-4">Generative AI &amp; Agents</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">RAG Architecture</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Prompt Engineering</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Gemini API</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Claude API</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">PyTorch</span>
+          </div>
+        </div>
+
+        <!-- Backend & APIs -->
+        <div class="p-6 rounded-2xl bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700 border-t-4 border-t-emerald-500">
+          <h3 class="font-zen font-bold text-lg text-stone-900 dark:text-white mb-4">Backend &amp; APIs</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">REST APIs</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">JWT Auth</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">JSON / API Design</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Microservices</span>
+          </div>
+        </div>
+
+        <!-- Databases & ORM -->
+        <div class="p-6 rounded-2xl bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700 border-t-4 border-t-forest dark:border-t-emerald-500">
+          <h3 class="font-zen font-bold text-lg text-stone-900 dark:text-white mb-4">Databases &amp; ORM</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">PostgreSQL</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">SQLAlchemy</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Supabase</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">pgvector</span>
+          </div>
+        </div>
+
+        <!-- Developer Tools -->
+        <div class="p-6 rounded-2xl bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700 border-t-4 border-t-emerald-500">
+          <h3 class="font-zen font-bold text-lg text-stone-900 dark:text-white mb-4">Developer Tools</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Git &amp; GitHub</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Docker</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">VS Code</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Render</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700">Vercel</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ACADEMIC & INDUSTRY JOURNEY -->
+    <div class="mb-24 slide-up">
+      <div class="mb-10">
+        <span class="text-xs font-mono font-bold tracking-widest uppercase text-emerald-600 dark:text-emerald-400">02 // MILESTONES</span>
+        <h2 class="text-3xl font-zen font-bold text-stone-900 dark:text-stone-100 mt-1">Education &amp; Experience</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Experience -->
+        <div class="p-8 rounded-3xl bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700">
+          <div class="flex items-center gap-2 mb-6">
+            <span class="w-8 h-8 rounded-lg bg-forest text-white flex items-center justify-center font-bold">🏢</span>
+            <h3 class="font-zen font-bold text-xl text-stone-900 dark:text-white">Industry Experience</h3>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#FAF9F5] dark:bg-[#101B17] border border-stone-200 dark:border-stone-700 shadow-sm">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+              <h4 class="font-zen font-bold text-lg text-stone-900 dark:text-white">Full Stack Developer Intern</h4>
+              <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">Jun 2026 — Present</span>
+            </div>
+            <p class="text-sm font-bold text-forest dark:text-emerald-400 mb-3">Specz.co</p>
+            <ul class="text-xs text-stone-600 dark:text-stone-300 space-y-2 list-disc list-inside leading-relaxed">
+              <li>Developed and maintained full-stack applications building scalable REST APIs and responsive UIs.</li>
+              <li>Engineered feature development, API integration, and JWT authentication workflows.</li>
+              <li>Optimized database queries and JSON structures, improving overall application load times by 25%.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Academic Foundation -->
+        <div class="p-8 rounded-3xl bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700">
+          <div class="flex items-center gap-2 mb-6">
+            <span class="w-8 h-8 rounded-lg bg-forest text-white flex items-center justify-center font-bold">🎓</span>
+            <h3 class="font-zen font-bold text-xl text-stone-900 dark:text-white">Academic Foundation</h3>
+          </div>
+
+          <div class="space-y-4">
+            
+            <!-- B.Tech -->
+            <div class="p-4 rounded-xl bg-[#FAF9F5] dark:bg-[#101B17] border border-stone-200 dark:border-stone-700">
+              <div class="flex justify-between items-start gap-2">
+                <div>
+                  <h4 class="font-zen font-bold text-base text-stone-900 dark:text-white">B.Tech in CSE (AI &amp; ML)</h4>
+                  <p class="text-xs text-stone-600 dark:text-stone-300">ACE Engineering College (2023 — 2027)</p>
+                </div>
+                <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-forest text-white">CGPA: 8.78</span>
+              </div>
+            </div>
+
+            <!-- Inter -->
+            <div class="p-4 rounded-xl bg-[#FAF9F5] dark:bg-[#101B17] border border-stone-200 dark:border-stone-700">
+              <div class="flex justify-between items-start gap-2">
+                <div>
+                  <h4 class="font-zen font-bold text-base text-stone-900 dark:text-white">Intermediate (MPC)</h4>
+                  <p class="text-xs text-stone-600 dark:text-stone-300">Keshav Smarak Junior College (2021 — 2023)</p>
+                </div>
+                <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-stone-200 dark:bg-stone-800 text-stone-800 dark:text-stone-200">Score: 93%</span>
+              </div>
+            </div>
+
+            <!-- SSC -->
+            <div class="p-4 rounded-xl bg-[#FAF9F5] dark:bg-[#101B17] border border-stone-200 dark:border-stone-700">
+              <div class="flex justify-between items-start gap-2">
+                <div>
+                  <h4 class="font-zen font-bold text-base text-stone-900 dark:text-white">Secondary School Certificate (SSC)</h4>
+                  <p class="text-xs text-stone-600 dark:text-stone-300">Gautami Group of Schools (2011 — 2021)</p>
+                </div>
+                <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-stone-200 dark:bg-stone-800 text-stone-800 dark:text-stone-200">GPA: 10.0 / 10</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PUBLISHED RESEARCH & CERTIFICATIONS -->
+    <div id="publications" class="mb-24 slide-up">
+      <div class="mb-10">
+        <span class="text-xs font-mono font-bold tracking-widest uppercase text-emerald-600 dark:text-emerald-400">03 // CREDENTIALS</span>
+        <h2 class="text-3xl font-zen font-bold text-stone-900 dark:text-stone-100 mt-1">Research &amp; Certifications</h2>
+      </div>
+
+      <!-- Published Paper Spotlight -->
+      <div class="p-8 rounded-3xl bg-stone-100/70 dark:bg-stone-800/40 border-2 border-emerald-500/80 mb-8 shadow-md">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="px-3 py-1 rounded-md bg-forest dark:bg-emerald-600 text-white font-mono text-xs font-bold uppercase">Published Research Paper</span>
+          <span class="text-xs font-mono text-stone-500 dark:text-stone-400">IJSREM Journal • 2026</span>
+        </div>
+        <h3 class="text-2xl font-zen font-bold text-stone-900 dark:text-white mb-2">"Design and Analysis of a Quantum Random Number Platform"</h3>
+        <p class="text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-3">International Journal of Scientific Research in Engineering and Management (IJSREM)</p>
+        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+          Co-authored peer-reviewed research analyzing quantum entropy bitstreams generated via IBM Qiskit against classical pseudo-randomness using the full NIST SP 800-22 statistical test suite.
+        </p>
+      </div>
+
+      <!-- Certifications Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <div class="p-5 rounded-2xl bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700">
+          <span class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">Google</span>
+          <h4 class="font-zen font-bold text-base text-stone-900 dark:text-white mt-1">AI-ML Virtual Internship</h4>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Artificial Intelligence &amp; ML</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700">
+          <span class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">Cisco Academy</span>
+          <h4 class="font-zen font-bold text-base text-stone-900 dark:text-white mt-1">Python Essentials</h4>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Python Programming</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700">
+          <span class="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">Cisco</span>
+          <h4 class="font-zen font-bold text-base text-stone-900 dark:text-white mt-1">CCNA Coursework</h4>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Networking &amp; Protocols</p>
+        </div>
+      </div>
+
+      <!-- Honors & Hackathons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700">
+          <span class="text-[11px] font-mono font-bold text-forest dark:text-emerald-400 uppercase">OpenAI x Outskill</span>
+          <h4 class="font-zen font-bold text-base text-stone-900 dark:text-white mt-1">AI Builders Hackathon</h4>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Built agentic workflow prototypes and automated LLM architectures.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-stone-100/60 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-700">
+          <span class="text-[11px] font-mono font-bold text-forest dark:text-emerald-400 uppercase">GeeksforGeeks &amp; Google Cloud</span>
+          <h4 class="font-zen font-bold text-base text-stone-900 dark:text-white mt-1">AI Agent Builder Camp (2025)</h4>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Attended intensive agent development workshop exploring cloud tooling.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- STICKY FLOATING BOTTOM BAR -->
+  <div class="sticky-bottom-bar">
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span class="text-xs font-mono font-bold text-stone-800 dark:text-stone-200 hidden sm:inline">Active for SDE / AI</span>
+    </div>
+
+    <div class="h-4 w-px bg-stone-300 dark:bg-stone-700 hidden sm:block"></div>
+
+    <div class="flex items-center gap-3">
+      <a href="contact.html" class="text-xs font-bold text-forest dark:text-emerald-400 hover:text-emerald-600 uppercase tracking-wider">
+        Let's Connect ✉
+      </a>
+      <a href="assets/docs/resume.pdf" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-emerald-500 uppercase tracking-wider hidden md:inline">
+        Resume ↗
+      </a>
+    </div>
+  </div>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button id="zen-back-to-top" type="button" class="back-to-top-btn" aria-label="Back to top" title="Back to top">
+    <span class="text-lg font-bold">↑</span>
+  </button>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="zen-toast" class="zen-toast" role="status" aria-live="polite">
+    <span aria-hidden="true">✓</span>
+    <span id="zen-toast-message">Action successful!</span>
+  </div>
+
+  <!-- SITE FOOTER -->
+  <footer class="bg-[#FAF9F5] dark:bg-[#09100D] border-t border-stone-200 dark:border-stone-800 py-12 px-4 sm:px-6 lg:px-8 pb-24">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-stone-500 dark:text-stone-400">
+      <div>
+        <p>© 2026 Alimineti Anirudh. Built with Japanese Wabi-Sabi Aesthetics &amp; Privacy-First Principles.</p>
+        <p class="mt-1">Hyderabad, India • Semantic HTML5 &amp; Tailwind CSS</p>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="https://github.com/Anirudh9247" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 transition-colors">GitHub ↗</a>
+        <a href="https://linkedin.com/in/alimineti-anirudh" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 transition-colors">LinkedIn ↗</a>
+        <a href="https://leetcode.com" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 transition-colors">LeetCode ↗</a>
+        <a href="contact.html" class="hover:text-emerald-600 transition-colors">Contact ✉</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Controller Script -->
+  <script src="js/zen.js"></script>
+</body>
+</html>
