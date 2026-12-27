@@ -5,7 +5,7 @@
 
 :root {
   /* Japanese Zen Color Palette - Light Mode (Default Washi Canvas) */
-  --zen-bg: #FAF9F5;              /* Washi paper ivory canvas */
+  --zen-bg: #faf9f5;              /* Washi paper ivory canvas */
   --zen-surface: #F2EFE9;         /* Rice paper / bamboo surface */
   --zen-surface-elevated: #E8E4DA;/* Elevated stone container */
   --zen-surface-glass: rgba(250, 249, 245, 0.88);

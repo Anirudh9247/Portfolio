@@ -1,0 +1,478 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import Sticker from '../components/Sticker.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site } from '../data/site';
+import { projects } from '../data/projects';
+import { isTodo, isProd } from '../utils/todo';
+import coverPortrait from '../assets/images/anirudh-indoor.jpg';
+
+const leadProject = projects.find((p) => p.isLead) ?? projects[0];
+const secondaryProjects = projects.filter((p) => p.slug !== leadProject.slug);
+const prod = isProd();
+const availabilityReady = !isTodo(site.availability.lookingFor) && !isTodo(site.availability.from);
+---
+
+<BaseLayout title={site.title} description={site.description}>
+  <Masthead active="home" />
+
+  <main id="main-content">
+    <!-- Hero Spread -->
+    <section class="hero" aria-labelledby="hero-headline">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="hero__meta">
+            <span class="section-label">Cover Story</span>
+            {(availabilityReady || !prod) && <Sticker label={site.availability.sticker} />}
+          </div>
+
+          <h1 id="hero-headline" class="hero__headline">
+            <span class="line-clip"><span class="line-rise">I build things</span></span>
+            <span class="line-clip"><span class="line-rise">people want</span></span>
+            <span class="line-clip"><span class="line-rise">to touch.</span></span>
+          </h1>
+
+          <p class="lead hero__intro">
+            I'm {site.mastheadName}, a student creative developer making expressive, usable websites.
+          </p>
+
+          {availabilityReady ? (
+            <p class="hero__availability">
+              Looking for {site.availability.lookingFor}, from {site.availability.from}.
+            </p>
+          ) : !prod ? (
+            <p class="hero__availability">
+              Looking for{' '}
+              <span class="todo-flag">{site.availability.lookingFor}</span>, from{' '}
+              <span class="todo-flag">{site.availability.from}</span>.
+            </p>
+          ) : (
+            <p class="hero__availability">
+              Based in {site.location}.
+            </p>
+          )}
+
+          <div class="hero__actions">
+            <a class="btn" href="#work">View Work</a>
+            <a class="btn btn--secondary" href="/contact/">Contact</a>
+          </div>
+        </div>
+
+        <figure class="hero__figure">
+          <div class="hero__frame" data-reveal>
+            <Image
+              src={coverPortrait}
+              alt="Alimineti Anirudh standing indoors wearing a black zip-up hoodie over a white t-shirt with arms crossed."
+              widths={[400, 640, 860]}
+              quality={76}
+              sizes="(max-width: 55.99rem) 100vw, 42vw"
+              loading="eager"
+              fetchpriority="high"
+              class="hero__img"
+            />
+          </div>
+          <figcaption class="caption hero__caption">
+            <span>Cover photo &mdash; {site.mastheadName}, {site.location}.</span>
+            <span>{site.issueLabel}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Interactive Issue Index Strip (visible above the fold on laptops) -->
+    <div class="container">
+      <nav class="folio-strip" aria-label="In this issue">
+        <span class="caption folio-strip__label"><strong>In this issue:</strong></span>
+        <ul class="folio-strip__list">
+          <li><a class="folio-strip__link" href="#work">01 / Selected Stories ({projects.length}) &darr;</a></li>
+          <li><a class="folio-strip__link" href="#about-snapshot">02 / About at a Glance &darr;</a></li>
+          <li><a class="folio-strip__link" href="/contact/">03 / Contact Desk &rarr;</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Selected Work -->
+    <section id="work" class="work" aria-labelledby="work-heading">
+      <div class="container">
+        <hr class="rule rule--tomato" />
+        <div class="work__header">
+          <div>
+            <p class="section-label">01 / Selected Stories</p>
+            <h2 id="work-heading" class="work__heading">Featured work</h2>
+          </div>
+          <p class="caption work__note">
+            Flip any card &ldquo;Behind the scenes&rdquo; for process notes, or open the full case study.
+          </p>
+        </div>
+
+        <!-- Lead Story -->
+        <ProjectCard project={leadProject} variant="lead" />
+
+        <!-- Asymmetric Two-Column Grid -->
+        <div class="work__asymmetric">
+          {secondaryProjects.map((project, index) => (
+            <div class:list={['work__col', index === 0 ? 'work__col--wide' : 'work__col--narrow']}>
+              <ProjectCard project={project} variant="secondary" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Single-Frame About at a Glance Spread -->
+    <section id="about-snapshot" class="snapshot" aria-labelledby="desk-heading">
+      <div class="container">
+        <div class="snapshot__card">
+          <div class="snapshot__left">
+            <p class="section-label">02 / At a Glance</p>
+            <h2 id="desk-heading" class="snapshot__title">
+              Built to read clearly, run fast, and hold up in production.
+            </h2>
+            <blockquote class="pull-quote snapshot__quote">
+              &ldquo;Expressive enough to remember, simple enough to use without a manual.&rdquo;
+            </blockquote>
+            <div class="snapshot__actions">
+              <a class="btn" href="/about/">
+                <span>Full profile, work &amp; skills</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn btn--secondary" href="/contact/">
+                <span>Contact</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <dl class="snapshot__facts">
+            <div class="snapshot__row">
+              <dt class="snapshot__term">Education</dt>
+              <dd class="snapshot__def">
+                <strong>B.Tech in CSE (AI &amp; ML)</strong><br />
+                <span class="caption">ACE Engineering College, Hyderabad &middot; 2023 &ndash; 2027 &middot; CGPA 8.78 / 10</span>
+              </dd>
+            </div>
+            <div class="snapshot__row">
+              <dt class="snapshot__term">Core Stack</dt>
+              <dd class="snapshot__def">
+                Python, FastAPI, React, Next.js, Flutter, PostgreSQL, Claude &amp; Gemini APIs
+              </dd>
+            </div>
+            <div class="snapshot__row">
+              <dt class="snapshot__term">Published Research</dt>
+              <dd class="snapshot__def">
+                Co-authored <em>&ldquo;Design and Analysis of a Quantum Random Number Platform&rdquo;</em><br />
+                <span class="caption">IJSREM &middot; 2026</span>
+              </dd>
+            </div>
+            <div class="snapshot__row">
+              <dt class="snapshot__term">Credentials &amp; Languages</dt>
+              <dd class="snapshot__def">
+                Google AI-ML Virtual Internship &middot; Cisco Python Essentials<br />
+                <span class="caption">English (Professional) &middot; Telugu (Native) &middot; Hindi (Conversational)</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    import '../scripts/card-flip';
+  </script>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-6);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  @media (min-width: 56rem) {
+    .hero {
+      padding-top: var(--space-5);
+      padding-bottom: var(--space-6);
+    }
+
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.8fr);
+      gap: clamp(1.5rem, 3.2vw, 3.5rem);
+      align-items: center;
+    }
+  }
+
+  .hero__copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .hero__headline {
+    font-size: clamp(2.45rem, 1.6rem + 4.1vw, 5.15rem);
+    font-weight: var(--weight-display-black);
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    max-width: 14ch;
+  }
+
+  @media (min-width: 56rem) {
+    .hero__headline .line-rise {
+      white-space: nowrap;
+    }
+  }
+
+  .hero__intro {
+    color: var(--fg);
+    max-width: 44ch;
+  }
+
+  .hero__availability {
+    font-size: var(--text-base);
+    color: var(--fg-muted);
+    max-width: 52ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-1);
+  }
+
+  .hero__figure {
+    margin: 0;
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  /* Solid tomato editorial offset block — shape only, never text */
+  .hero__frame {
+    position: relative;
+    padding-right: var(--space-3);
+    padding-bottom: var(--space-3);
+  }
+
+  .hero__frame::after {
+    content: '';
+    position: absolute;
+    inset: var(--space-3) 0 0 var(--space-3);
+    background-color: var(--color-tomato);
+    border: var(--rule-thin);
+    z-index: 0;
+  }
+
+  .hero__img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 45%;
+    border: var(--rule-thin);
+    background-color: var(--bg-surface);
+  }
+
+  @media (min-width: 56rem) {
+    .hero__img {
+      max-height: min(62svh, 500px);
+    }
+  }
+
+  .hero__caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-top: var(--space-1);
+  }
+
+  /* Folio Strip (Interactive Issue Index) */
+  .folio-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    padding-block: var(--space-3);
+    border-top: var(--rule-thin);
+    border-bottom: var(--rule-thin);
+    margin-bottom: var(--space-7);
+  }
+
+  .folio-strip__label {
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    font-size: var(--text-label);
+    color: var(--fg-muted);
+  }
+
+  .folio-strip__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .folio-strip__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--color-ink);
+    padding-bottom: 0.05rem;
+  }
+
+  .folio-strip__link:hover {
+    color: var(--link);
+    border-bottom-color: var(--link);
+  }
+
+  /* Work Section */
+  .work__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-5);
+  }
+
+  .work__heading {
+    margin-top: var(--space-2);
+    font-size: var(--text-h1);
+  }
+
+  .work__note {
+    max-width: 34ch;
+  }
+
+  .work__asymmetric {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 56rem) {
+    .work__asymmetric {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-7);
+      align-items: start;
+    }
+
+    .work__col--narrow {
+      border-left: var(--rule-hairline);
+      padding-left: var(--space-6);
+    }
+  }
+
+  /* Single-Frame About at a Glance Spread */
+  .snapshot {
+    margin-top: var(--space-8);
+  }
+
+  .snapshot__card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    background-color: var(--bg-surface);
+    border: 2px solid var(--color-ink);
+    box-shadow: 6px 6px 0 var(--color-tomato), 8px 8px 0 var(--color-ink);
+  }
+
+  @media (min-width: 56rem) {
+    .snapshot__card {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-8);
+      align-items: start;
+    }
+  }
+
+  .snapshot__left {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .snapshot__title {
+    font-size: var(--text-h2);
+    line-height: 1.08;
+    max-width: 17ch;
+  }
+
+  .snapshot__quote {
+    padding-block: var(--space-3);
+    font-size: clamp(1.125rem, 1rem + 0.65vw, 1.45rem);
+  }
+
+  .snapshot__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-top: var(--space-1);
+  }
+
+  .snapshot__facts {
+    margin: 0;
+    border-top: var(--rule-thin);
+    display: grid;
+  }
+
+  .snapshot__row {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-bottom: var(--rule-hairline);
+  }
+
+  .snapshot__row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .snapshot__term {
+    font-size: var(--text-label);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  .snapshot__def {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: 1.45;
+    color: var(--fg);
+  }
+</style>

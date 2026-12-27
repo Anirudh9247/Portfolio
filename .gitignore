@@ -4,6 +4,11 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Astro / Node
+node_modules/
+dist/
+.astro/
+
 # Python caches
 __pycache__/
 *.pyc
@@ -13,3 +18,7 @@ __pycache__/
 # Temporary backups
 *.tmp
 *.bak
+
+# Archived history snapshots (removed to avoid publishing personal phone number)
+legacy/data/history/
+data/history/

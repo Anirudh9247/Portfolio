@@ -1,0 +1,395 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { isTodo, isProd } from '../utils/todo';
+import aboutPortrait from '../assets/images/anirudh-lake.jpg';
+
+const showTodoInDev = !isProd();
+---
+
+<BaseLayout
+  title={`About — ${site.mastheadName} (${site.issueLabel})`}
+  description={`Skills, background, education, and publications of ${site.mastheadName}, a student creative developer in ${site.location}.`}
+>
+  <Masthead active="about" />
+
+  <main id="main-content">
+    <section class="about-hero" aria-labelledby="about-heading">
+      <div class="container about-hero__grid">
+        <div class="about-hero__copy">
+          <p class="section-label">About &middot; {site.issueLabel}</p>
+          <h1 id="about-heading" class="about-hero__title">
+            Building software that reads clearly and holds up under real use.
+          </h1>
+          <p class="lead">
+            I&rsquo;m {site.mastheadName}, a final-year CSE (AI &amp; ML) student based in {site.location}.
+            My background spans backend systems with FastAPI and PostgreSQL, frontend interfaces with React
+            and Next.js, and applied AI integrations.
+          </p>
+        </div>
+
+        <figure class="about-hero__figure">
+          <div class="about-hero__frame">
+            <Image
+              src={aboutPortrait}
+              alt="Alimineti Anirudh leaning against a metal railing beside a lake."
+              widths={[420, 720]}
+              quality={76}
+              sizes="(max-width: 55.99rem) 100vw, 38vw"
+              loading="eager"
+              fetchpriority="high"
+              class="about-hero__img"
+            />
+          </div>
+          <figcaption class="caption">
+            {site.mastheadName}, {site.location}.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Masthead of Skills -->
+    <section class="about-section" aria-labelledby="masthead-skills-heading">
+      <div class="container">
+        <hr class="rule rule--medium" />
+        <div class="about-section__header">
+          <p class="section-label">01 / Masthead</p>
+          <h2 id="masthead-skills-heading">Skills &amp; departments</h2>
+          <p class="caption">
+            Framed as magazine roles with plain technical labels underneath, drawn directly from my r&eacute;sum&eacute;.
+          </p>
+        </div>
+
+        <dl class="roles-list">
+          {site.skillsMasthead.map((item) => (
+            <div class="roles-list__row">
+              <dt class="roles-list__title">{item.title}</dt>
+              <dd class="roles-list__detail">{item.plainLabel}</dd>
+            </div>
+          ))}
+          <div class="roles-list__row">
+            <dt class="roles-list__title">Languages Spoken</dt>
+            <dd class="roles-list__detail">English (Professional), Telugu (Native), Hindi (Conversational)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Editor's Notes (Draft — hidden in production) -->
+    {showTodoInDev && (
+      <section class="about-section" aria-labelledby="editors-notes-heading">
+        <div class="container about-notes">
+          <hr class="rule rule--tomato" />
+          <div class="about-notes__grid">
+            <div class="about-section__header">
+              <p class="section-label">02 / Editor&rsquo;s Notes</p>
+              <h2 id="editors-notes-heading">How I work</h2>
+              <p class="caption">
+                <span class="todo-flag">[DRAFT]</span> Short placeholder draft for you to rewrite in your own voice (hidden in production build).
+              </p>
+            </div>
+            <div class="about-notes__copy">
+              <p>
+                <strong>[DRAFT]</strong> I&rsquo;m a final-year CSE (AI &amp; ML) student in Hyderabad
+                who works across backend APIs, databases, AI integrations, and web/mobile interfaces.
+              </p>
+              <p>
+                <strong>[DRAFT]</strong> Replace this paragraph with how you approach projects, what kinds
+                of problems interest you most, and what you&rsquo;re looking for next.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Experience & Education -->
+    <section class="about-section" aria-labelledby="record-heading">
+      <div class="container">
+        <hr class="rule" />
+        <div class="record-grid">
+          <!-- Experience -->
+          <div class="record-col">
+            <p class="section-label">03 / Experience</p>
+            <h2 id="record-heading">Work history</h2>
+            <ol class="timeline">
+              {site.experience.map((job) => (
+                <li class="timeline__item">
+                  <div class="timeline__head">
+                    <h3>{job.role} &mdash; {job.org}</h3>
+                    <p class="caption">
+                      {isTodo(job.period) ? (
+                        showTodoInDev ? <span class="todo-flag">{job.period}</span> : job.location
+                      ) : (
+                        `${job.period} · ${job.location}`
+                      )}
+                    </p>
+                  </div>
+                  {job.highlights.some((h) => !isTodo(h) || showTodoInDev) && (
+                    <ul class="timeline__list">
+                      {job.highlights
+                        .filter((h) => !isTodo(h) || showTodoInDev)
+                        .map((bullet) => (
+                          <li>
+                            {isTodo(bullet) ? <span class="todo-flag">{bullet}</span> : bullet}
+                          </li>
+                        ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <!-- Education -->
+          <div class="record-col">
+            <p class="section-label">04 / Education</p>
+            <h2>Academic record</h2>
+            <ol class="timeline">
+              {site.education.map((edu) => (
+                <li class="timeline__item">
+                  <div class="timeline__head">
+                    <h3>{edu.degree}</h3>
+                    <p class="caption">{edu.institution} &middot; {edu.period}</p>
+                  </div>
+                  <p class="timeline__detail">{edu.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications & Certifications -->
+    <section class="about-section" aria-labelledby="pub-heading">
+      <div class="container">
+        <hr class="rule rule--hairline" />
+        <div class="record-grid">
+          <div class="record-col">
+            <p class="section-label">05 / Publications</p>
+            <h2 id="pub-heading">Research</h2>
+            <ul class="simple-list">
+              {site.publications.map((pub) => (
+                <li>
+                  <strong>&ldquo;{pub.title}&rdquo;</strong>
+                  <br />
+                  <span class="caption">{pub.venue} &middot; {pub.note}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="record-col">
+            <p class="section-label">06 / Certifications</p>
+            <h2>Credentials</h2>
+            <ul class="simple-list">
+              {site.certifications.map((cert) => (
+                <li>{cert}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .about-hero {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-7);
+  }
+
+  .about-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  @media (min-width: 56rem) {
+    .about-hero__grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+      gap: var(--space-8);
+    }
+  }
+
+  .about-hero__copy {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  .about-hero__title {
+    font-size: var(--text-h1);
+    font-weight: var(--weight-display-black);
+    line-height: var(--leading-none);
+    letter-spacing: -0.035em;
+    max-width: 15ch;
+  }
+
+  .about-hero__figure {
+    margin: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .about-hero__frame {
+    position: relative;
+    padding-right: var(--space-3);
+    padding-bottom: var(--space-3);
+  }
+
+  .about-hero__frame::after {
+    content: '';
+    position: absolute;
+    inset: var(--space-3) 0 0 var(--space-3);
+    background-color: var(--color-tomato);
+    border: var(--rule-thin);
+    z-index: 0;
+  }
+
+  .about-hero__img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 18%;
+    border: var(--rule-thin);
+    background-color: var(--bg-surface);
+  }
+
+  .about-section {
+    padding-block: var(--space-6);
+  }
+
+  .about-section__header {
+    display: grid;
+    gap: var(--space-2);
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-4);
+  }
+
+  .roles-list {
+    margin: 0;
+    border-top: var(--rule-thin);
+  }
+
+  .roles-list__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    padding-block: var(--space-4);
+    border-bottom: var(--rule-hairline);
+  }
+
+  @media (min-width: 48rem) {
+    .roles-list__row {
+      grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr);
+      gap: var(--space-6);
+      align-items: baseline;
+    }
+  }
+
+  .roles-list__title {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  .roles-list__detail {
+    margin: 0;
+    font-size: var(--text-base);
+    color: var(--fg);
+  }
+
+  .about-notes__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 56rem) {
+    .about-notes__grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: var(--space-8);
+      align-items: start;
+      padding-top: var(--space-5);
+    }
+
+    .about-notes__grid .about-section__header {
+      padding-top: 0;
+    }
+  }
+
+  .about-notes__copy {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .record-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+    padding-top: var(--space-5);
+  }
+
+  @media (min-width: 56rem) {
+    .record-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  .record-col {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .timeline__item {
+    display: grid;
+    gap: var(--space-2);
+    padding-top: var(--space-3);
+    border-top: var(--rule-hairline);
+  }
+
+  .timeline__head {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .timeline__list {
+    margin: var(--space-1) 0 0;
+    padding-left: var(--space-5);
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .timeline__detail {
+    font-weight: var(--weight-medium);
+  }
+
+  .simple-list {
+    margin: 0;
+    padding-left: var(--space-5);
+    display: grid;
+    gap: var(--space-3);
+  }
+</style>

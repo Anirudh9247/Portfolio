@@ -1,0 +1,653 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+import { projects, type ProjectEntry } from '../../data/projects';
+import { site } from '../../data/site';
+import { isTodo, isProd, shouldDisplay } from '../../utils/todo';
+
+import qrngImg from '../../assets/images/qrng-live.png';
+import mentormeshImg from '../../assets/images/mentormesh-live.png';
+
+const coverMap: Record<string, ImageMetadata> = {
+  'qrng-live.png': qrngImg,
+  'mentormesh-live.png': mentormeshImg,
+};
+
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      nextProject: projects[(index + 1) % projects.length],
+    },
+  }));
+}
+
+interface Props {
+  project: ProjectEntry;
+  nextProject: ProjectEntry;
+}
+
+const { project, nextProject } = Astro.props;
+const coverAsset = coverMap[project.coverImage];
+const hasLive = Boolean(project.links.live);
+const hasRepo = Boolean(project.links.repo);
+const prod = isProd();
+
+const stripTodoTail = (text: string) =>
+  prod ? text.replace(/\s*\[TODO:[^\]]*\]/g, '').trim() : text;
+
+const showRole = shouldDisplay(project.role);
+const showTimeframe = shouldDisplay(project.timeframe);
+const showTeam = shouldDisplay(project.team);
+const visibleTools = prod ? project.tools.filter((t) => !isTodo(t)) : project.tools;
+const showTools = visibleTools.length > 0;
+const showSummaryGrid = showRole || showTimeframe || showTeam || showTools;
+
+const showOverview = shouldDisplay(project.overview);
+const showProblem = shouldDisplay(project.problem);
+const showConstraints = shouldDisplay(project.constraints);
+const visibleProcess = prod
+  ? project.process.filter((s) => !isTodo(s.title) && !isTodo(s.body))
+  : project.process;
+const showProcess = visibleProcess.length > 0;
+const showQuote = shouldDisplay(project.pullQuote);
+const showResult = shouldDisplay(project.result);
+const showChange = shouldDisplay(project.whatIdChange);
+const showSources = project.sources.length > 0 && !prod;
+
+// Dynamic section numbering so hidden production sections never leave gaps
+let sectionCounter = 0;
+const nextNum = () => String(++sectionCounter).padStart(2, '0');
+const problemNum = showProblem ? nextNum() : '';
+const constraintsNum = showConstraints ? nextNum() : '';
+const processNum = showProcess ? nextNum() : '';
+const resultNum = showResult ? nextNum() : '';
+const changeNum = showChange ? nextNum() : '';
+---
+
+<BaseLayout
+  title={`${project.title} — ${site.mastheadName} (${site.issueLabel})`}
+  description={stripTodoTail(project.subtitle)}
+>
+  <Masthead active="work" />
+
+  <main id="main-content">
+    <article class="case-study">
+      <!-- Story Header & Cover -->
+      <header class="case-hero">
+        <div class="container">
+          <p class="case-hero__back">
+            <a href="/#work">&larr; Back to {site.issueLabel}</a>
+          </p>
+
+          <div class="case-hero__eyebrow">
+            <span class="section-label">{project.sectionLabel}</span>
+            <span class="caption">{project.issueNumber}</span>
+          </div>
+
+          <h1 class="case-hero__title">{project.title}</h1>
+          <p class="lead case-hero__subtitle">{stripTodoTail(project.subtitle)}</p>
+
+          {(hasLive || hasRepo) && (
+            <div class="case-hero__action-group">
+              <div class="case-hero__actions">
+                {hasLive && (
+                  <a class="btn" href={project.links.live} target="_blank" rel="noopener noreferrer">
+                    Live demo
+                  </a>
+                )}
+                {hasRepo && (
+                  <a
+                    class:list={['btn', hasLive && 'btn--secondary']}
+                    href={project.links.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View code
+                  </a>
+                )}
+              </div>
+              {hasLive && project.links.liveNote && (
+                <p class="caption case-hero__live-note">{project.links.liveNote}</p>
+              )}
+            </div>
+          )}
+
+          <figure class="case-cover">
+            <div class="case-cover__frame">
+              {coverAsset ? (
+                <Image
+                  src={coverAsset}
+                  alt={stripTodoTail(project.coverAlt)}
+                  widths={[420, 760, 1024]}
+                  quality={76}
+                  sizes="(max-width: 55.99rem) 100vw, 90vw"
+                  loading="eager"
+                  fetchpriority="high"
+                  class="case-cover__img"
+                  style={`view-transition-name: cover-${project.slug};`}
+                />
+              ) : (
+                <div
+                  class="case-cover__placeholder"
+                  role="img"
+                  aria-label={stripTodoTail(project.coverAlt)}
+                  style={`view-transition-name: cover-${project.slug};`}
+                >
+                  <span class="caption">{project.issueNumber}</span>
+                  <strong class="case-cover__placeholder-title">{project.title}</strong>
+                  {!prod && <span class="todo-flag">[TODO: add real screenshot]</span>}
+                </div>
+              )}
+            </div>
+            {(project.coverCaption || (!prod && project.isPlaceholderCover)) && (
+              <figcaption class="caption case-cover__caption">
+                {!prod && project.isPlaceholderCover ? (
+                  <span class="todo-flag">[TODO: real screenshot]</span>
+                ) : null}{' '}
+                {stripTodoTail(project.coverCaption)}
+              </figcaption>
+            )}
+          </figure>
+        </div>
+      </header>
+
+      {/* Story Summary Grid (hides unfinished items in production) */}
+      {showSummaryGrid && (
+        <section class="case-summary" aria-labelledby="summary-heading">
+          <div class="container">
+            <h2 id="summary-heading" class="sr-only">Project summary</h2>
+            <hr class="rule rule--medium" />
+            <dl class="summary-grid">
+              {showRole && (
+                <div class="summary-grid__item">
+                  <dt class="summary-grid__term">Role</dt>
+                  <dd class="summary-grid__def">
+                    {isTodo(project.role) ? <span class="todo-flag">{project.role}</span> : project.role}
+                  </dd>
+                </div>
+              )}
+              {showTimeframe && (
+                <div class="summary-grid__item">
+                  <dt class="summary-grid__term">Timeframe</dt>
+                  <dd class="summary-grid__def">
+                    {isTodo(project.timeframe) ? (
+                      <span class="todo-flag">{project.timeframe}</span>
+                    ) : (
+                      project.timeframe
+                    )}
+                  </dd>
+                </div>
+              )}
+              {showTeam && (
+                <div class="summary-grid__item">
+                  <dt class="summary-grid__term">Team</dt>
+                  <dd class="summary-grid__def">
+                    {isTodo(project.team) ? <span class="todo-flag">{project.team}</span> : project.team}
+                  </dd>
+                </div>
+              )}
+              {showTools && (
+                <div class="summary-grid__item summary-grid__item--tools">
+                  <dt class="summary-grid__term">Tools</dt>
+                  <dd class="summary-grid__def">
+                    <ul class="tool-list">
+                      {visibleTools.map((tool) => (
+                        <li class="tool-list__item">{tool}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              )}
+            </dl>
+            <hr class="rule" />
+          </div>
+        </section>
+      )}
+
+      <!-- Editorial Body -->
+      <div class="container case-body">
+        {showOverview && (
+          <section class="case-section" aria-labelledby="overview-heading">
+            <p class="section-label">Overview</p>
+            <h2 id="overview-heading">What it does</h2>
+            <p>
+              {isTodo(project.overview) ? (
+                <span class="todo-flag">{project.overview}</span>
+              ) : (
+                stripTodoTail(project.overview)
+              )}
+            </p>
+          </section>
+        )}
+
+        {showProblem && (
+          <section class="case-section" aria-labelledby="problem-heading">
+            <p class="section-label">{problemNum} / Problem</p>
+            <h2 id="problem-heading">The problem</h2>
+            <p>
+              {isTodo(project.problem) ? (
+                <span class="todo-flag">{project.problem}</span>
+              ) : (
+                stripTodoTail(project.problem)
+              )}
+            </p>
+          </section>
+        )}
+
+        {showConstraints && (
+          <section class="case-section" aria-labelledby="constraints-heading">
+            <p class="section-label">{constraintsNum} / Constraints</p>
+            <h2 id="constraints-heading">Constraints &amp; challenges</h2>
+            <p>
+              {isTodo(project.constraints) ? (
+                <span class="todo-flag">{project.constraints}</span>
+              ) : (
+                stripTodoTail(project.constraints)
+              )}
+            </p>
+          </section>
+        )}
+
+        {showProcess && (
+          <section class="case-section" aria-labelledby="process-heading">
+            <p class="section-label">{processNum} / Process</p>
+            <h2 id="process-heading">How it is built</h2>
+            <ol class="process-list">
+              {visibleProcess.map((step, index) => (
+                <li class="process-step">
+                  <div class="process-step__num" aria-hidden="true">
+                    0{index + 1}
+                  </div>
+                  <div class="process-step__content">
+                    <h3 class="process-step__title">{step.title}</h3>
+                    <p>{stripTodoTail(step.body)}</p>
+                    {step.image && coverMap[step.image] && (
+                      <figure class="process-step__figure">
+                        <Image
+                          src={coverMap[step.image]}
+                          alt={step.imageAlt ?? step.title}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        {step.caption && <figcaption class="caption">{step.caption}</figcaption>}
+                      </figure>
+                    )}
+                    {!step.image && step.caption && (
+                      <p class="caption process-step__note">{step.caption}</p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {showQuote && (
+          <section class="case-quote" aria-label="Pull quote">
+            <blockquote class="pull-quote">
+              {isTodo(project.pullQuote) ? (
+                <span class="todo-flag">{project.pullQuote}</span>
+              ) : (
+                stripTodoTail(project.pullQuote)
+              )}
+            </blockquote>
+          </section>
+        )}
+
+        {showResult && (
+          <section class="case-section" aria-labelledby="result-heading">
+            <p class="section-label">{resultNum} / Result</p>
+            <h2 id="result-heading">Outcome</h2>
+            <p>
+              {isTodo(project.result) ? (
+                <span class="todo-flag">{project.result}</span>
+              ) : (
+                stripTodoTail(project.result)
+              )}
+            </p>
+          </section>
+        )}
+
+        {showChange && (
+          <section class="case-section" aria-labelledby="change-heading">
+            <p class="section-label">{changeNum} / Retrospective</p>
+            <h2 id="change-heading">What I&rsquo;d change</h2>
+            <p>
+              {isTodo(project.whatIdChange) ? (
+                <span class="todo-flag">{project.whatIdChange}</span>
+              ) : (
+                stripTodoTail(project.whatIdChange)
+              )}
+            </p>
+          </section>
+        )}
+
+        {showSources && (
+          <section class="case-sources" aria-labelledby="sources-heading">
+            <hr class="rule rule--hairline" />
+            <p class="section-label">Sources (shown in dev only)</p>
+            <h2 id="sources-heading" class="case-sources__heading">References used for this draft</h2>
+            <ul class="case-sources__list">
+              {project.sources.map((source) => (
+                <li class="caption">{source}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+
+      <!-- Next Story Band -->
+      <nav class="next-story" aria-label="Next story">
+        <div class="container">
+          <hr class="rule rule--tomato" />
+          <div class="next-story__inner">
+            <div>
+              <p class="section-label">Next Story &middot; {nextProject.issueNumber}</p>
+              <p class="next-story__title">{nextProject.title}</p>
+              <p class="caption next-story__sub">{stripTodoTail(nextProject.subtitle)}</p>
+            </div>
+            <a class="btn" href={`/work/${nextProject.slug}/`}>
+              Read next story &rarr;
+            </a>
+          </div>
+        </div>
+      </nav>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .case-hero {
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-6);
+  }
+
+  .case-hero__back {
+    margin-bottom: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .case-hero__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-3);
+  }
+
+  .case-hero__title {
+    font-size: var(--text-h1);
+    font-weight: var(--weight-display-black);
+    line-height: var(--leading-none);
+    letter-spacing: -0.035em;
+    max-width: 18ch;
+  }
+
+  .case-hero__subtitle {
+    margin-top: var(--space-4);
+    max-width: 58ch;
+  }
+
+  .case-hero__action-group {
+    margin-top: var(--space-5);
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+
+  .case-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .case-hero__live-note {
+    margin: 0;
+    max-width: 56ch;
+  }
+
+  .case-cover {
+    margin: var(--space-6) 0 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .case-cover__frame {
+    position: relative;
+    padding-right: var(--space-2);
+    padding-bottom: var(--space-2);
+  }
+
+  .case-cover__frame::after {
+    content: '';
+    position: absolute;
+    inset: var(--space-2) 0 0 var(--space-2);
+    background-color: var(--color-tomato);
+    border: var(--rule-thin);
+    z-index: 0;
+  }
+
+  .case-cover__img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: var(--rule-thin);
+    background-color: var(--bg-surface);
+  }
+
+  .case-cover__placeholder {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: var(--space-6);
+    background-color: var(--bg-surface);
+    border: var(--rule-thin);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .case-cover__placeholder-title {
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .case-cover__caption {
+    padding-top: var(--space-1);
+  }
+
+  /* Summary Grid */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    margin: 0;
+    padding-block: var(--space-5);
+  }
+
+  @media (min-width: 48rem) {
+    .summary-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .summary-grid__item--tools {
+      grid-column: 1 / -1;
+      padding-top: var(--space-4);
+      border-top: var(--rule-hairline);
+    }
+  }
+
+  .summary-grid__item {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .summary-grid__term {
+    font-size: var(--text-label);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  .summary-grid__def {
+    margin: 0;
+    font-size: var(--text-base);
+    color: var(--fg);
+  }
+
+  .tool-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .tool-list__item {
+    font-size: var(--text-sm);
+    padding: 0.2rem 0.6rem;
+    border: var(--rule-hairline);
+    background-color: var(--bg-surface);
+  }
+
+  /* Editorial Body */
+  .case-body {
+    padding-block: var(--space-7);
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .case-section {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  .case-section h2 {
+    font-size: var(--text-h2);
+  }
+
+  .process-list {
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6);
+    width: 100%;
+  }
+
+  .process-step {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: var(--rule-hairline);
+  }
+
+  @media (min-width: 48rem) {
+    .process-step {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      gap: var(--space-5);
+      align-items: start;
+    }
+  }
+
+  .process-step__num {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: var(--weight-semibold);
+    line-height: 1;
+    color: var(--fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .process-step__content {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .process-step__title {
+    font-size: var(--text-h3);
+  }
+
+  .process-step__figure {
+    margin: var(--space-2) 0 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .process-step__figure img {
+    border: var(--rule-thin);
+  }
+
+  .process-step__note {
+    font-style: italic;
+  }
+
+  .case-quote {
+    padding-block: var(--space-4);
+  }
+
+  .case-sources {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .case-sources__heading {
+    font-size: var(--text-h3);
+  }
+
+  .case-sources__list {
+    margin: 0;
+    padding-left: var(--space-5);
+    display: grid;
+    gap: var(--space-2);
+    overflow-wrap: anywhere;
+  }
+
+  /* Next Story */
+  .next-story {
+    margin-top: var(--space-6);
+  }
+
+  .next-story__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding-block: var(--space-6);
+  }
+
+  .next-story__title {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: var(--weight-semibold);
+    line-height: 1.08;
+    letter-spacing: var(--tracking-tight);
+    margin-top: var(--space-2);
+  }
+
+  .next-story__sub {
+    margin-top: var(--space-2);
+    max-width: 52ch;
+  }
+</style>

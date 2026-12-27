@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import Sticker from '../components/Sticker.astro';
+import { site } from '../data/site';
+import { hasResumePdf, RESUME_PUBLIC_PATH } from '../utils/resume';
+import { isTodo, isProd } from '../utils/todo';
+
+const resumeAvailable = hasResumePdf();
+const showTodoInDev = !isProd();
+const availabilityReady = !isTodo(site.availability.lookingFor) && !isTodo(site.availability.from);
+---
+
+<BaseLayout
+  title={`Contact — ${site.mastheadName} (${site.issueLabel})`}
+  description={`Get in touch with ${site.mastheadName} in ${site.location} for roles, collaborations, or project inquiries.`}
+>
+  <Masthead active="contact" />
+
+  <main id="main-content">
+    <section class="contact-hero" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-hero__eyebrow">
+          <span class="section-label">Contact Desk</span>
+          {(availabilityReady || showTodoInDev) && <Sticker label={site.availability.sticker} />}
+        </div>
+
+        <h1 id="contact-heading" class="contact-hero__title">Write to the editor.</h1>
+        <p class="lead contact-hero__lead">
+          The fastest way to reach me is email. I&rsquo;m based in {site.location}.
+        </p>
+
+        <hr class="rule rule--tomato contact-divider" />
+
+        <div class="contact-grid">
+          <!-- Primary Email Column -->
+          <div class="contact-primary">
+            <p class="section-label">Direct Mail</p>
+            <p class="contact-email">
+              <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+            </p>
+            <p class="caption">
+              Opens your default mail app directly (works with or without JavaScript).
+            </p>
+
+            <div class="contact-copy-row">
+              <button
+                type="button"
+                class="btn btn--secondary"
+                data-copy-email={site.contact.email}
+              >
+                Copy email address
+              </button>
+              <span
+                class="contact-copy-status caption"
+                role="status"
+                aria-live="polite"
+                data-copy-status
+              ></span>
+            </div>
+          </div>
+
+          <!-- Directory / Profiles / Availability -->
+          <div class="contact-details">
+            <div class="contact-block">
+              <h2 class="contact-block__heading">Profiles &amp; links</h2>
+              <ul class="contact-list">
+                <li>
+                  <a class="btn btn--secondary contact-link-btn" href={site.contact.github} target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <span aria-hidden="true">&#8599;</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="btn btn--secondary contact-link-btn" href={site.contact.linkedin} target="_blank" rel="noopener noreferrer">
+                    <span>LinkedIn</span>
+                    <span aria-hidden="true">&#8599;</span>
+                  </a>
+                </li>
+                {resumeAvailable && (
+                  <li>
+                    <a class="btn contact-link-btn" href={RESUME_PUBLIC_PATH} download>
+                      <span>Download R&eacute;sum&eacute; (PDF)</span>
+                      <span aria-hidden="true">&darr;</span>
+                    </a>
+                  </li>
+                )}
+              </ul>
+              {!resumeAvailable && showTodoInDev && (
+                <p class="caption">
+                  <span class="todo-flag">[TODO: add public/resume.pdf to show download link]</span>
+                </p>
+              )}
+            </div>
+
+            <hr class="rule rule--hairline" />
+
+            <div class="contact-block">
+              <h2 class="contact-block__heading">Location{availabilityReady || showTodoInDev ? ' & availability' : ''}</h2>
+              <p>
+                Based in <strong>{site.location}</strong>.
+              </p>
+              {availabilityReady ? (
+                <p>
+                  Looking for {site.availability.lookingFor}, from {site.availability.from}.
+                </p>
+              ) : showTodoInDev ? (
+                <p>
+                  Looking for <span class="todo-flag">{site.availability.lookingFor}</span>, from{' '}
+                  <span class="todo-flag">{site.availability.from}</span>.
+                </p>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    import '../scripts/copy-email';
+  </script>
+</BaseLayout>
+
+<style>
+  .contact-hero {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-7);
+  }
+
+  .contact-hero__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+
+  .contact-hero__title {
+    font-size: var(--text-hero);
+    font-weight: var(--weight-display-black);
+    line-height: var(--leading-none);
+    letter-spacing: -0.04em;
+    max-width: 12ch;
+  }
+
+  .contact-hero__lead {
+    margin-top: var(--space-4);
+  }
+
+  .contact-divider {
+    margin-block: var(--space-6);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  @media (min-width: 56rem) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-8);
+      align-items: start;
+    }
+  }
+
+  .contact-primary {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  .contact-email {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 1.1rem + 1.4vw, 2.25rem);
+    font-weight: var(--weight-semibold);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-copy-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+  }
+
+  .contact-copy-status {
+    min-height: 1.4em;
+    font-weight: var(--weight-medium);
+    color: var(--fg);
+  }
+
+  .contact-details {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .contact-block {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .contact-block__heading {
+    font-size: var(--text-h3);
+  }
+
+  .contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .contact-link-btn {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font-size: var(--text-sm);
+  }
+</style>

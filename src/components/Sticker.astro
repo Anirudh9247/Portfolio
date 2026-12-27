@@ -1,0 +1,22 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = 'Open to work' } = Astro.props;
+---
+
+<span class="sticker">
+  <span class="sticker__dot" aria-hidden="true"></span>
+  {label}
+</span>
+
+<style>
+  .sticker__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--color-ink);
+    flex-shrink: 0;
+  }
+</style>

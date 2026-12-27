@@ -1,0 +1,664 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { ProjectEntry } from '../data/projects';
+import { isTodo, isProd } from '../utils/todo';
+
+import qrngImg from '../assets/images/qrng-live.png';
+import mentormeshImg from '../assets/images/mentormesh-live.png';
+
+const coverMap: Record<string, ImageMetadata> = {
+  'qrng-live.png': qrngImg,
+  'mentormesh-live.png': mentormeshImg,
+};
+
+interface Props {
+  project: ProjectEntry;
+  variant?: 'lead' | 'secondary';
+}
+
+const { project, variant = 'secondary' } = Astro.props;
+const imageAsset = coverMap[project.coverImage];
+const prod = isProd();
+const cleanAlt = prod ? project.coverAlt.replace(/\s*\[TODO:[^\]]*\]/g, '').trim() : project.coverAlt;
+const cleanCaption = prod ? project.coverCaption.replace(/\s*\[TODO:[^\]]*\]/g, '').trim() : project.coverCaption;
+
+// Back side shows confirmed content only in production.
+// If there are no confirmed behind-the-scenes notes, hide the flip button entirely.
+const visibleNotes = prod
+  ? project.behindTheScenes.filter((note) => !isTodo(note))
+  : project.behindTheScenes;
+const hasBackNotes = visibleNotes.length > 0;
+const backId = `bts-${project.slug}`;
+const frontId = `front-${project.slug}`;
+---
+
+<article
+  class:list={['story-card', `story-card--${variant}`]}
+  data-flip-card={hasBackNotes ? '' : undefined}
+  data-project-title={project.title}
+>
+  <div class="story-card__media">
+    <div class="flip-stage">
+      {/* Front face: cover media (tapping/clicking the image flips the card when JS is enabled) */}
+      <div id={frontId} class="flip-face flip-face--front" data-flip-front>
+        {hasBackNotes ? (
+          <button
+            type="button"
+            class="story-card__cover-btn"
+            data-flip-toggle
+            aria-pressed="false"
+            aria-controls={`${frontId} ${backId}`}
+            aria-label={
+              imageAsset
+                ? `Show behind the scenes notes for ${project.title}`
+                : `${project.issueNumber} ${project.title} — show behind the scenes notes`
+            }
+            data-reveal
+          >
+            {imageAsset ? (
+              <Image
+                src={imageAsset}
+                alt={cleanAlt}
+                widths={[400, 680, 960]}
+                quality={76}
+                sizes={variant === 'lead' ? '(max-width: 55.99rem) 100vw, 56vw' : '(max-width: 55.99rem) 100vw, 48vw'}
+                loading="lazy"
+                decoding="async"
+                class="story-card__img"
+                style={`view-transition-name: cover-${project.slug};`}
+              />
+            ) : (
+              <div
+                class="story-card__placeholder"
+                style={`view-transition-name: cover-${project.slug};`}
+              >
+                <span class="caption">{project.issueNumber}</span>
+                <strong class="story-card__placeholder-title">{project.title}</strong>
+                {!prod && <span class="todo-flag">[TODO: real screenshot]</span>}
+              </div>
+            )}
+            <span class="story-card__tap-hint" aria-hidden="true">Tap to flip &#8635;</span>
+          </button>
+        ) : (
+          <a
+            class="story-card__image-link"
+            href={`/work/${project.slug}/`}
+            aria-label={imageAsset ? `Read case study: ${project.title}` : undefined}
+            data-reveal
+          >
+            {imageAsset ? (
+              <Image
+                src={imageAsset}
+                alt={cleanAlt}
+                widths={[400, 680, 960]}
+                quality={76}
+                sizes={variant === 'lead' ? '(max-width: 55.99rem) 100vw, 56vw' : '(max-width: 55.99rem) 100vw, 48vw'}
+                loading="lazy"
+                decoding="async"
+                class="story-card__img"
+                style={`view-transition-name: cover-${project.slug};`}
+              />
+            ) : (
+              <div
+                class="story-card__placeholder"
+                style={`view-transition-name: cover-${project.slug};`}
+              >
+                <span class="caption">{project.issueNumber}</span>
+                <strong class="story-card__placeholder-title">{project.title}</strong>
+                {!prod && <span class="todo-flag">[TODO: real screenshot]</span>}
+              </div>
+            )}
+          </a>
+        )}
+        <p class="caption story-card__caption">
+          {project.issueNumber} &middot;{' '}
+          {project.isPlaceholderCover && !prod ? (
+            <span class="todo-flag">[TODO: real screenshot]</span>
+          ) : (
+            cleanCaption
+          )}
+        </p>
+      </div>
+
+      {/* Back face: confirmed process notes (visible in normal flow if JS is disabled) */}
+      {hasBackNotes && (
+        <div id={backId} class="flip-face flip-face--back" data-flip-back>
+          <div class="bts-panel">
+            <div class="bts-panel__header">
+              <span class="section-label">Behind the scenes</span>
+              <span class="caption">{project.issueNumber}</span>
+            </div>
+            <p class="bts-panel__title">{project.title} &mdash; process notes</p>
+            <ul class="bts-panel__list">
+              {visibleNotes.map((note) => (
+                <li>{isTodo(note) ? <span class="todo-flag">{note}</span> : note}</li>
+              ))}
+            </ul>
+            <div class="bts-panel__footer">
+              <button
+                type="button"
+                class="bts-panel__back-btn"
+                data-flip-toggle
+                aria-pressed="false"
+                aria-controls={`${frontId} ${backId}`}
+              >
+                &larr; Back to cover
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+
+    {hasBackNotes && (
+      <div class="flip-controls">
+        <button
+          type="button"
+          class="flip-btn"
+          aria-pressed="false"
+          aria-controls={`${frontId} ${backId}`}
+          data-flip-toggle
+          data-flip-label-btn
+        >
+          Behind the scenes
+        </button>
+        <span class="sr-only" role="status" aria-live="polite" data-flip-status></span>
+      </div>
+    )}
+  </div>
+
+  <div class="story-card__body">
+    <div class="story-card__eyebrow">
+      <span class="section-label">{project.sectionLabel}</span>
+      <span class="caption story-card__folio">{project.issueNumber}</span>
+    </div>
+
+    <h3 class="story-card__title">{project.title}</h3>
+
+    <p class="story-card__subtitle">{project.subtitle}</p>
+
+    <ul class="story-card__tools" aria-label="Tools used">
+      {project.tools.slice(0, 5).map((tool) => (
+        <li class="story-card__tool">{tool}</li>
+      ))}
+    </ul>
+
+    <div class="story-card__actions">
+      <a class="btn story-card__btn" href={`/work/${project.slug}/`}>
+        <span>Read case study</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+      {project.links.live && (
+        <a
+          class="btn btn--secondary story-card__btn"
+          href={project.links.live}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Live demo</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      )}
+      {project.links.repo && (
+        <a
+          class="btn btn--secondary story-card__btn"
+          href={project.links.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>View code</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      )}
+    </div>
+    {project.links.live && project.links.liveNote && (
+      <p class="caption story-card__live-note">{project.links.liveNote}</p>
+    )}
+  </div>
+</article>
+
+<style>
+  .story-card {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-5);
+    border-top: var(--rule-thin);
+    min-width: 0;
+  }
+
+  .story-card__media {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+    align-content: start;
+  }
+
+  /* No-JS progressive baseline: front and back stack cleanly, button hidden */
+  .flip-stage {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .flip-face {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    min-width: 0;
+  }
+
+  .flip-controls {
+    display: none;
+  }
+
+  /* Enhanced flip mode (active only when JS initializes the card) */
+  [data-flip-enhanced='true'] .flip-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  [data-flip-enhanced='true'] .flip-stage {
+    position: relative;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    gap: 0;
+  }
+
+  /* Sharing the exact same grid cell sizes the stage to the taller face:
+     zero clipped text and zero height jumps at 320px–desktop!
+     Using visibility transition at the 50% flip midpoint prevents
+     clip-path / view-transition-name compositing layers from bleeding through. */
+  [data-flip-enhanced='true'] .flip-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background-color: var(--bg);
+    transition:
+      transform 420ms var(--ease-editorial),
+      opacity 180ms var(--ease-editorial),
+      visibility 0s linear 210ms;
+  }
+
+  [data-flip-enhanced='true'][data-flipped='false'] .flip-face--front {
+    transform: rotateY(0deg);
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+    pointer-events: auto;
+    transition:
+      transform 420ms var(--ease-editorial),
+      opacity 180ms var(--ease-editorial) 140ms,
+      visibility 0s linear 0s;
+  }
+
+  [data-flip-enhanced='true'][data-flipped='false'] .flip-face--back {
+    transform: rotateY(180deg);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  [data-flip-enhanced='true'][data-flipped='true'] .flip-face--front {
+    transform: rotateY(-180deg);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  [data-flip-enhanced='true'][data-flipped='true'] .flip-face--front .story-card__img,
+  [data-flip-enhanced='true'][data-flipped='true'] .flip-face--front .story-card__placeholder {
+    view-transition-name: none !important;
+  }
+
+  [data-flip-enhanced='true'][data-flipped='true'] .flip-face--back {
+    transform: rotateY(0deg);
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+    pointer-events: auto;
+    transition:
+      transform 420ms var(--ease-editorial),
+      opacity 180ms var(--ease-editorial) 140ms,
+      visibility 0s linear 0s;
+  }
+
+  /* Reduced motion: instant swap, zero rotation or transition */
+  @media (prefers-reduced-motion: reduce) {
+    [data-flip-enhanced='true'] .flip-face {
+      transition: none !important;
+      transform: none !important;
+    }
+
+    [data-flip-enhanced='true'][data-flipped='false'] .flip-face--back,
+    [data-flip-enhanced='true'][data-flipped='true'] .flip-face--front {
+      visibility: hidden !important;
+      opacity: 0 !important;
+    }
+
+    [data-flip-enhanced='true'][data-flipped='false'] .flip-face--front,
+    [data-flip-enhanced='true'][data-flipped='true'] .flip-face--back {
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+  }
+
+  [data-flip-enhanced='true'][data-reduced-motion='true'] .flip-face {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  [data-flip-enhanced='true'][data-reduced-motion='true'][data-flipped='false'] .flip-face--back,
+  [data-flip-enhanced='true'][data-reduced-motion='true'][data-flipped='true'] .flip-face--front {
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+
+  [data-flip-enhanced='true'][data-reduced-motion='true'][data-flipped='false'] .flip-face--front,
+  [data-flip-enhanced='true'][data-reduced-motion='true'][data-flipped='true'] .flip-face--back {
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .flip-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem; /* 44px touch target */
+    padding: var(--space-2) var(--space-4);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    background-color: var(--bg);
+    color: var(--fg);
+    border: 2px solid var(--color-ink);
+    cursor: pointer;
+  }
+
+  .flip-btn:hover {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .flip-btn[aria-pressed='true'] {
+    background-color: var(--color-tomato);
+    color: var(--color-ink);
+  }
+
+  .flip-btn[aria-pressed='true']:hover {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .flip-face--back {
+    align-content: stretch;
+  }
+
+  .bts-panel {
+    padding: var(--space-4);
+    background-color: var(--color-paper-alt);
+    border: var(--rule-thin);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    height: 100%;
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 48rem) {
+    .bts-panel {
+      padding: var(--space-4);
+      gap: var(--space-3);
+    }
+  }
+
+  .bts-panel__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-bottom: var(--space-2);
+    border-bottom: var(--rule-hairline);
+  }
+
+  .bts-panel__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--weight-semibold);
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    line-height: 1.2;
+  }
+
+  .bts-panel__list {
+    margin: 0;
+    padding-left: var(--space-5);
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .story-card__cover-btn,
+  .story-card__image-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: var(--rule-thin);
+    background-color: var(--color-paper-alt);
+    text-decoration: none;
+    text-align: left;
+    overflow: hidden;
+  }
+
+  /* Without JS, cover image is non-interactive so there are no dead controls */
+  .story-card__cover-btn {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  [data-flip-enhanced='true'] .story-card__cover-btn {
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .story-card__tap-hint {
+    display: none;
+  }
+
+  [data-flip-enhanced='true'] .story-card__tap-hint {
+    position: absolute;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.25rem 0.6rem;
+    font-family: var(--font-body);
+    font-size: var(--text-label);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    border: 1.5px solid var(--color-ink);
+    box-shadow: 2px 2px 0 var(--color-ink);
+  }
+
+  [data-flip-enhanced='true'] .story-card__cover-btn:hover .story-card__tap-hint,
+  [data-flip-enhanced='true'] .story-card__cover-btn:focus-visible .story-card__tap-hint {
+    background-color: var(--color-tomato);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-flip-enhanced='true'] .story-card__cover-btn .story-card__img {
+      transition: transform var(--duration-base) var(--ease-editorial);
+      transform-origin: center center;
+    }
+
+    [data-flip-enhanced='true'] .story-card__cover-btn:hover .story-card__img,
+    [data-flip-enhanced='true'] .story-card__cover-btn:focus-visible .story-card__img {
+      transform: scale(1.028);
+    }
+  }
+
+  .bts-panel__footer {
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: var(--rule-hairline);
+    display: none;
+  }
+
+  [data-flip-enhanced='true'] .bts-panel__footer {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .bts-panel__back-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.85rem;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    background-color: var(--bg);
+    color: var(--fg);
+    border: 1.5px solid var(--color-ink);
+    cursor: pointer;
+  }
+
+  .bts-panel__back-btn:hover {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .story-card__img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .story-card__placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    padding: var(--space-4);
+    background-color: var(--color-paper-alt);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-2);
+    color: var(--fg);
+  }
+
+  .story-card__placeholder-title {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    line-height: 1.05;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .story-card__caption {
+    margin: 0;
+  }
+
+  .story-card__body {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .story-card__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .story-card__folio {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--weight-medium);
+  }
+
+  .story-card__title {
+    font-size: var(--text-h3);
+    line-height: 1.12;
+  }
+
+  .story-card__subtitle {
+    color: var(--fg);
+    max-width: 58ch;
+  }
+
+  .story-card__tools {
+    list-style: none;
+    margin: var(--space-1) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .story-card__tool {
+    font-size: var(--text-sm);
+    padding: 0.15rem 0.55rem;
+    border: var(--rule-hairline);
+    background-color: var(--bg-surface);
+    color: var(--fg);
+  }
+
+  .story-card__actions {
+    padding-top: var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .story-card__btn {
+    min-height: 2.75rem; /* 44px touch target */
+    padding: 0.5rem 0.95rem;
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .story-card__btn {
+      transition:
+        background-color var(--duration-fast) var(--ease-editorial),
+        border-color var(--duration-fast) var(--ease-editorial),
+        color var(--duration-fast) var(--ease-editorial);
+    }
+  }
+
+  .story-card__live-note {
+    margin: 0;
+    max-width: 52ch;
+  }
+
+  /* Lead story layout on tablet/desktop */
+  @media (min-width: 56rem) {
+    .story-card--lead {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-7);
+      align-items: start;
+      padding-block: var(--space-6);
+      border-top: var(--rule-medium);
+    }
+
+    .story-card--lead .story-card__title {
+      font-size: var(--text-h2);
+      line-height: 1.06;
+    }
+  }
+</style>
