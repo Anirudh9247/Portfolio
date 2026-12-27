@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title={`404: Page pulled from print — ${site.mastheadName}`}
+  description="This page could not be found in ISSUE 01."
+  noindex
+>
+  <Masthead />
+
+  <main id="main-content" class="missing">
+    <div class="container missing__inner">
+      <p class="section-label">Errata &middot; 404</p>
+      <p class="missing__code" aria-hidden="true">404</p>
+      <h1 class="missing__title">This page didn&rsquo;t make it to print.</h1>
+      <p class="lead">
+        The link may have moved, been renamed, or never made the final proof of {site.issueLabel}.
+      </p>
+      <div class="missing__actions">
+        <a class="btn" href="/">Back to cover</a>
+        <a class="btn btn--secondary" href="/#work">Browse work</a>
+        <a class="btn btn--secondary" href="/contact/">Contact desk</a>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .missing {
+    padding-block: var(--space-8);
+  }
+
+  .missing__inner {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+
+  /* Huge editorial numeral with solid tomato offset block — never tomato text */
+  .missing__code {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 2.5rem + 8vw, 8rem);
+    font-weight: var(--weight-display-black);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    padding: var(--space-2) var(--space-5);
+    background-color: var(--color-tomato);
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink);
+    box-shadow: var(--shadow-sticker);
+    margin-block: var(--space-2);
+  }
+
+  .missing__title {
+    font-size: var(--text-h1);
+    max-width: 16ch;
+  }
+
+  .missing__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+  }
+</style>

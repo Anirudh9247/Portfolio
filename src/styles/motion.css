@@ -1,0 +1,101 @@
+/* ==========================================================================
+   THE ISSUE — Phase 6 Motion & Progressive Fallbacks
+   - Load: headline lines slide up once (CSS-only; safe if JS fails)
+   - Scroll: images reveal with a soft mask (JS-gated via [data-motion-ready])
+   - Hover/focus: subtle cover image scale
+   - Click: cross-document View Transitions (native CSS; normal nav fallback)
+   - Reduced motion: disables flips, slides, scaling, masks, and View Transitions
+   ========================================================================== */
+
+/* Cross-document View Transitions (progressive enhancement, zero JS) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-base);
+  animation-timing-function: var(--ease-editorial);
+}
+
+/* Headline line reveal on load (stays visible if JS fails) */
+.line-clip {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.line-rise {
+  display: block;
+  animation: line-rise-once var(--duration-slow) var(--ease-editorial) both;
+}
+
+.line-clip:nth-child(2) .line-rise {
+  animation-delay: 70ms;
+}
+
+.line-clip:nth-child(3) .line-rise {
+  animation-delay: 140ms;
+}
+
+@keyframes line-rise-once {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Scroll reveal: only applies when JS sets [data-motion-ready="true"] on <html>.
+   If JS fails, images remain 100% visible with no mask or opacity change. */
+[data-motion-ready='true'] [data-reveal] {
+  clip-path: inset(0 0 12% 0);
+  opacity: 0.88;
+  transition:
+    clip-path var(--duration-slow) var(--ease-editorial),
+    opacity var(--duration-base) var(--ease-editorial);
+}
+
+[data-motion-ready='true'] [data-reveal].is-revealed {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+/* Hover and focus subtle cover image scale */
+.story-card__image-link .story-card__img {
+  transition: transform var(--duration-base) var(--ease-editorial);
+  transform-origin: center center;
+}
+
+.story-card__image-link:hover .story-card__img,
+.story-card__image-link:focus-visible .story-card__img {
+  transform: scale(1.028);
+}
+
+/* Respect prefers-reduced-motion: remove flips, slides, scaling, masks & View Transitions */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  .line-rise {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  [data-motion-ready='true'] [data-reveal],
+  [data-motion-ready='true'] [data-reveal].is-revealed {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .story-card__image-link .story-card__img,
+  .story-card__image-link:hover .story-card__img,
+  .story-card__image-link:focus-visible .story-card__img {
+    transform: none !important;
+    transition: none !important;
+  }
+}

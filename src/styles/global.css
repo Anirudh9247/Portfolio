@@ -1,0 +1,304 @@
+/* ==========================================================================
+   THE ISSUE — Global Base Styles
+   Plain CSS reset, semantic typography, accessibility primitives, and
+   reusable editorial building blocks.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: var(--leading-body);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Media */
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg);
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-h1);
+}
+
+h2 {
+  font-size: var(--text-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+  letter-spacing: var(--tracking-snug);
+}
+
+p {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: var(--text-base);
+}
+
+p + p {
+  margin-top: var(--space-4);
+}
+
+/* Links: always cobalt and underlined in prose */
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration-thickness: 2px;
+}
+
+/* Accessible Focus Rings */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Skip Link */
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-skip);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  border: 2px solid var(--color-paper);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  color: var(--color-paper);
+}
+
+/* Visually Hidden Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Layout Container */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Editorial Primitives */
+.rule {
+  border: 0;
+  border-top: var(--rule-thin);
+  margin: 0;
+}
+
+.rule--hairline {
+  border-top: var(--rule-hairline);
+}
+
+.rule--medium {
+  border-top: var(--rule-medium);
+}
+
+.rule--tomato {
+  border-top: var(--rule-tomato);
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--fg);
+  line-height: 1.2;
+}
+
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--accent-shape);
+  flex-shrink: 0;
+}
+
+.caption {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--fg-muted);
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.48;
+  max-width: 58ch;
+}
+
+.pull-quote {
+  margin: 0;
+  padding: var(--space-5) 0 var(--space-5) var(--space-5);
+  border-left: var(--rule-tomato);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.375rem, 1.15rem + 1vw, 2rem);
+  line-height: 1.28;
+  letter-spacing: var(--tracking-snug);
+  color: var(--fg);
+  max-width: 42ch;
+}
+
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-tomato);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sticker);
+  transform: rotate(-3deg);
+  white-space: nowrap;
+}
+
+/* Editorial Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem; /* 44px touch target */
+  padding: var(--space-2) var(--space-5);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-none);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: var(--color-cobalt);
+  border-color: var(--color-cobalt);
+  color: var(--color-paper);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--color-ink);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Explicit [TODO] marker styling so missing details are unmistakable while drafting */
+.todo-flag {
+  display: inline-block;
+  padding: 0 0.35em;
+  background-color: var(--color-paper-alt);
+  border: 1px dashed var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 0.875em;
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink);
+}
+
+/* Reduced Motion Baseline */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

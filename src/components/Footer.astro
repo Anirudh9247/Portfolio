@@ -1,0 +1,176 @@
+---
+import { site } from '../data/site';
+import { hasResumePdf, RESUME_PUBLIC_PATH } from '../utils/resume';
+
+const resumeAvailable = hasResumePdf();
+---
+
+<footer class="colophon">
+  <div class="container">
+    <hr class="rule rule--medium" />
+    <div class="colophon__grid">
+      <div class="colophon__brand">
+        <p class="section-label">Colophon</p>
+        <p class="colophon__title">
+          {site.mastheadName} &mdash; <span class="colophon__issue">{site.issueLabel}</span>
+        </p>
+        <p class="caption">
+          Built with Astro, plain CSS custom properties, and self-hosted Fraunces &amp; Inter.
+          Based in {site.location}.
+        </p>
+      </div>
+
+      <div class="colophon__links">
+        <p class="colophon__heading">Directory</p>
+        <ul class="colophon__chips">
+          <li>
+            <a class="colophon__chip" href={`mailto:${site.contact.email}`}>
+              {site.contact.email}
+            </a>
+          </li>
+          <li>
+            <a class="colophon__chip" href={site.contact.github} rel="noopener noreferrer" target="_blank">
+              GitHub &#8599;
+            </a>
+          </li>
+          <li>
+            <a class="colophon__chip" href={site.contact.linkedin} rel="noopener noreferrer" target="_blank">
+              LinkedIn &#8599;
+            </a>
+          </li>
+          {resumeAvailable && (
+            <li>
+              <a class="colophon__chip" href={RESUME_PUBLIC_PATH} download>
+                R&eacute;sum&eacute; (PDF) &darr;
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+
+      <div class="colophon__nav">
+        <p class="colophon__heading">In this issue</p>
+        <ul class="colophon__list">
+          <li><a class="colophon__nav-link" href="/#work">Work &rarr;</a></li>
+          <li><a class="colophon__nav-link" href="/about/">About &rarr;</a></li>
+          <li><a class="colophon__nav-link" href="/contact/">Contact &rarr;</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="rule rule--hairline" />
+    <div class="colophon__bottom">
+      <p class="caption">&copy; {new Date().getFullYear()} {site.mastheadName}</p>
+      <p class="caption">{site.issueEdition}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .colophon {
+    margin-top: var(--space-9);
+    padding-bottom: var(--space-6);
+  }
+
+  .colophon__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding-block: var(--space-6);
+  }
+
+  @media (min-width: 48rem) {
+    .colophon__grid {
+      grid-template-columns: 1.55fr 1.35fr 0.75fr;
+      gap: var(--space-7);
+    }
+  }
+
+  .colophon__brand {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+  }
+
+  .colophon__title {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-snug);
+    line-height: 1.2;
+  }
+
+  .colophon__issue {
+    white-space: nowrap;
+  }
+
+  .colophon__heading {
+    font-size: var(--text-label);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  .colophon__chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .colophon__chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.75rem;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--fg);
+    background-color: var(--bg-surface);
+    border: var(--rule-thin);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .colophon__chip:hover {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .colophon__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .colophon__nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 2.25rem;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 1.5px solid transparent;
+  }
+
+  .colophon__nav-link:hover {
+    color: var(--link);
+    border-bottom-color: var(--link);
+  }
+
+  .colophon__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    padding-top: var(--space-4);
+  }
+</style>
